@@ -2,35 +2,58 @@ extends CharacterBody2D
 
 const SPEED = 200.0
 const JUMP_VELOCITY = -430.0
+var double_jump = 1
+var is_player_alive = true
 
+@onready var player_animation: AnimatedSprite2D = $AnimatedSprite2D
 var start_position: Vector2
 
+
 func _ready() -> void:
-	# Startposition merken
 	start_position = global_position
+	$AudioStreamPlayer2D.play()
 
 func _physics_process(delta: float) -> void:
-	# Gravity
+	
+	# Gravitation
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Jump
+	# Springen
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor() == false and double_jump > 0:
+		velocity.y = JUMP_VELOCITY
+		double_jump = 0
 
-	# Movement
+	# Bewegung links/rechts
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	# Bewegung + Kollision prüfen
-	var collision = move_and_slide()
-	if collision:
-		for i in range(get_slide_collision_count()):
-			var col = get_slide_collision(i)
-			if col.get_collider().name == "Spike":  # Prüft, ob die TileMap Spike ist
-				global_position = start_position  # Spieler zurücksetzen
-			if col.get_collider().name == "Spike_Ball":  # Prüft, ob die TileMap Spike ist
-				global_position = start_position  # Spieler zurücksetzen	
+	# Bewegung + Kollision
+	move_and_slide()
+
+	# Kollisionen prüfen
+	for i in range(get_slide_collision_count()):
+		var col = get_slide_collision(i)
+		if col.get_collider().name == "Spike":
+			global_position = start_position
+			$AudioStreamPlayer2D2.play()
+			is_player_alive = true
+			double_jump = 1
+
+
+	# Richtung der Animation ändern (links/rechts)
+	if direction != 0:
+		player_animation.flip_h = direction < 0
+
+	# Animation setzen
+	if not is_on_floor():
+		player_animation.animation = "Jump"
+	elif velocity.x != 0:
+		player_animation.animation = "Running"
+	else:
+		player_animation.animation = "Standing"
