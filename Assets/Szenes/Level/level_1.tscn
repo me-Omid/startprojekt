@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=15 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_25xif"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Szenes/Player/player.tscn" id="2_u0vmo"]
@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://suk4a1rufj38" path="res://Assets/Background/Clouds 5/5.png" id="5_jesk4"]
 [ext_resource type="Texture2D" uid="uid://o6gtfr8ey8w4" path="res://Assets/Pixel Adventure/Menu/Levels/01.png" id="6_3aw3h"]
 [ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/Menu/Fonts/Tiny5-Regular.ttf" id="7_jywjs"]
+[ext_resource type="PackedScene" uid="uid://clriwf7sl1b20" path="res://Assets/Szenes/Coin/Coin.tscn" id="8_osb0y"]
+[ext_resource type="TileSet" uid="uid://bxa5iwvtk2fm8" path="res://Assets/Szenes/Coin/Coin_Tileset.tres" id="9_mcje3"]
+[ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Szenes/Level/coins.gd" id="10_gf8vi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0vmo"]
 texture = ExtResource("1_25xif")
@@ -496,30 +499,47 @@ texture = ExtResource("4_ulyie")
 [node name="TextureRect2" type="TextureRect" parent="."]
 offset_left = 1062.0
 offset_top = 327.0
-offset_right = 2897.9998
+offset_right = 2898.0
 offset_bottom = 1083.0
-rotation = 3.1157172
+rotation = 3.11572
 texture = ExtResource("5_jesk4")
 
 [node name="TextureRect3" type="TextureRect" parent="."]
-offset_left = 859.00006
+offset_left = 859.0
 offset_top = 164.0
-offset_right = 1435.0002
+offset_right = 1435.0
 offset_bottom = 488.0
-rotation = -6.286152
-scale = Vector2(3.8581939, -1.4227078)
+rotation = -6.28615
+scale = Vector2(3.85819, -1.42271)
 texture = ExtResource("5_jesk4")
 
 [node name="01" type="Sprite2D" parent="."]
 position = Vector2(-338, 158)
-scale = Vector2(1.9658244, 2.2106297)
+scale = Vector2(1.96582, 2.21063)
 texture = ExtResource("6_3aw3h")
 
 [node name="Label" type="Label" parent="."]
 offset_left = -506.0
-offset_top = 86.00001
+offset_top = 86.0
 offset_right = -172.0
-offset_bottom = 109.00001
-scale = Vector2(1.1506808, 1.9518603)
+offset_bottom = 109.0
+scale = Vector2(1.15068, 1.95186)
 theme_override_fonts/font = ExtResource("7_jywjs")
 text = "Dein Bro ist in Gefahr. Du musst ihn retten!"
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Coin" parent="Node2D" instance=ExtResource("8_osb0y")]
+position = Vector2(-148, 340)
+
+[node name="Coin2" parent="Node2D" instance=ExtResource("8_osb0y")]
+position = Vector2(-29, 189)
+
+[node name="Coin3" parent="Node2D" instance=ExtResource("8_osb0y")]
+position = Vector2(-50, 180)
+
+[node name="Coins" type="TileMapLayer" parent="."]
+position = Vector2(4, 0)
+tile_map_data = PackedByteArray("AAD6/xUAAAAAAAAAAAD8/xUAAAAAAAAAAAD+/xUAAAAAAAAAAAAAABUAAAAAAAAAAAABABMAAAAAAAAAAAAAABMAAAAAAAAAAAD//xIAAAAAAAAAAAD+/xIAAAAAAAAAAAD9/xIAAAAAAAAAAAD8/xIAAAAAAAAAAAD7/xIAAAAAAAAAAAD6/xIAAAAAAAAAAAD5/xIAAAAAAAAAAAD4/xIAAAAAAAAAAAD3/xIAAAAAAAAAAAD2/xIAAAAAAAAAAAD1/xIAAAAAAAAAAAD1/xEAAAAAAAAAAAD0/xEAAAAAAAAAAADz/xEAAAAAAAAAAADy/xEAAAAAAAAAAADx/xEAAAAAAAAAAADw/xEAAAAAAAAAAADv/xEAAAAAAAAAAADu/xIAAAAAAAAAAADt/xMAAAAAAAAAAADt/xQAAAAAAAAAAADu/xQAAAAAAAAAAAA=")
+tile_set = ExtResource("9_mcje3")
+script = ExtResource("10_gf8vi")
