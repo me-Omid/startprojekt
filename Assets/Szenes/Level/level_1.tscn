@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dwvif7muxf7cw" path="res://Assets/Background/Clouds 5/1.png" id="4_ulyie"]
 [ext_resource type="Texture2D" uid="uid://suk4a1rufj38" path="res://Assets/Background/Clouds 5/5.png" id="5_jesk4"]
 [ext_resource type="Texture2D" uid="uid://o6gtfr8ey8w4" path="res://Assets/Pixel Adventure/Menu/Levels/01.png" id="6_3aw3h"]
-[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/Menu/Fonts/Tiny5-Regular.ttf" id="7_jywjs"]
+[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/MENUU/Fonts/Tiny5-Regular.ttf" id="7_jywjs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0vmo"]
 texture = ExtResource("1_25xif")

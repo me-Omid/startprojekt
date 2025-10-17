@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bls3ns7gdhj5c"
-path="res://.godot/imported/ComicNeue-Bold.ttf-ad3d95ecf67a8fa53eb68d011d6f7241.fontdata"
+uid="uid://dtvy65p5anyjc"
+path="res://.godot/imported/ComicNeue-BoldItalic.ttf-47ef571f0f9b1fff481438ebb251f157.fontdata"
 
 [deps]
 
-source_file="res://Assets/Szenes/Menu/Fonts/ComicNeue-Bold.ttf"
-dest_files=["res://.godot/imported/ComicNeue-Bold.ttf-ad3d95ecf67a8fa53eb68d011d6f7241.fontdata"]
+source_file="res://Assets/Szenes/MENUU/Fonts/ComicNeue-BoldItalic.ttf"
+dest_files=["res://.godot/imported/ComicNeue-BoldItalic.ttf-47ef571f0f9b1fff481438ebb251f157.fontdata"]
 
 [params]
 

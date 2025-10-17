@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://b0iq2s1a7ywkd"
-path="res://.godot/imported/ComicNeue-Italic.ttf-0c26b516a43e84dd1c46ae5b4011894a.fontdata"
+path="res://.godot/imported/ComicNeue-Italic.ttf-4600c33c90336937224ac91cb52c277c.fontdata"
 
 [deps]
 
-source_file="res://Assets/Szenes/Menu/Fonts/ComicNeue-Italic.ttf"
-dest_files=["res://.godot/imported/ComicNeue-Italic.ttf-0c26b516a43e84dd1c46ae5b4011894a.fontdata"]
+source_file="res://Assets/Szenes/MENUU/Fonts/ComicNeue-Italic.ttf"
+dest_files=["res://.godot/imported/ComicNeue-Italic.ttf-4600c33c90336937224ac91cb52c277c.fontdata"]
 
 [params]
 

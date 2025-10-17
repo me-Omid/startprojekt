@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://ctucgp4cjefht"]
 
-[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/Menu/Fonts/Tiny5-Regular.ttf" id="1_kcx21"]
+[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/MENUU/Fonts/Tiny5-Regular.ttf" id="1_kcx21"]
 [ext_resource type="Script" uid="uid://bffbd3oyqh11r" path="res://Assets/Szenes/Menu/main_menu.gd" id="1_vxgim"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhts7"]

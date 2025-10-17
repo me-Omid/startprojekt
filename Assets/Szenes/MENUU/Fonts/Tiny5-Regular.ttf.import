@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://7j1614blx3xs"
-path="res://.godot/imported/PixelifySans-SemiBold.ttf-7eaec6aa7e52247555cd7d63cbbf05d7.fontdata"
+uid="uid://d2sh67r47b6rq"
+path="res://.godot/imported/Tiny5-Regular.ttf-b0cf408aa6d43a882fa60d62cbf0738b.fontdata"
 
 [deps]
 
-source_file="res://Assets/Szenes/Menu/Fonts/PixelifySans-SemiBold.ttf"
-dest_files=["res://.godot/imported/PixelifySans-SemiBold.ttf-7eaec6aa7e52247555cd7d63cbbf05d7.fontdata"]
+source_file="res://Assets/Szenes/MENUU/Fonts/Tiny5-Regular.ttf"
+dest_files=["res://.godot/imported/Tiny5-Regular.ttf-b0cf408aa6d43a882fa60d62cbf0738b.fontdata"]
 
 [params]
 
