@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bxkocjrpv20ld"]
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 165.0
+offset_top = 206.0
+offset_right = 165.0
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ItemList" type="ItemList" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.5
+offset_top = -63.0
+offset_right = 70.5
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+item_count = 2
+item_0/text = "1UP"
+item_1/text = "2UP"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.246
+anchor_right = 0.5
+anchor_bottom = 0.246
+offset_left = -155.0
+offset_top = -5.408
+offset_right = 140.0
+offset_bottom = 36.592
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "Inconvenience Store"
