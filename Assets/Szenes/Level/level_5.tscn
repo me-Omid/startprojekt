@@ -508,10 +508,10 @@ offset_bottom = 780.0
 texture = ExtResource("6_jm7us")
 
 [node name="TextureRect2" type="TextureRect" parent="."]
-offset_left = 1877.0001
-offset_top = -116.0
-offset_right = 2453.0
-offset_bottom = 208.0
+offset_left = 1864.0001
+offset_top = -129.0
+offset_right = 2440.0
+offset_bottom = 195.0
 scale = Vector2(0.8671227, 0.8397598)
 texture = ExtResource("6_uxwa7")
 
