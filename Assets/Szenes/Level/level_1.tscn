@@ -459,6 +459,15 @@ sources/10 = SubResource("TileSetAtlasSource_osb0y")
 
 [node name="LEVEL_1" type="Node2D"]
 
+[node name="TextureRect4" type="TextureRect" parent="."]
+offset_left = -74.0
+offset_top = 263.0
+offset_right = 564.0
+offset_bottom = 665.0
+rotation = -6.28615
+scale = Vector2(3.85819, -1.42271)
+texture = ExtResource("5_jesk4")
+
 [node name="Platform" type="TileMapLayer" parent="."]
 z_index = 1
 position = Vector2(-297, -94)
@@ -487,8 +496,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -612.0
 offset_top = -307.0
-offset_right = 3247.0
-offset_bottom = 652.0
+offset_right = 3076.0
+offset_bottom = 623.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_ulyie")
@@ -502,10 +511,10 @@ rotation = 3.11572
 texture = ExtResource("5_jesk4")
 
 [node name="TextureRect3" type="TextureRect" parent="."]
-offset_left = 859.0
-offset_top = 164.0
-offset_right = 1435.0
-offset_bottom = 488.0
+offset_left = 718.0
+offset_top = 272.0
+offset_right = 1385.0
+offset_bottom = 674.0
 rotation = -6.28615
 scale = Vector2(3.85819, -1.42271)
 texture = ExtResource("5_jesk4")
