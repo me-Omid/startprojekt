@@ -337,7 +337,7 @@ position = Vector2(8, 336)
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
 [node name="4" type="Sprite2D" parent="."]
-position = Vector2(2233.97, -51.6309)
+position = Vector2(2234.85, -48.4764)
 rotation = -3.13994
-scale = Vector2(8.81017, 2.75434)
+scale = Vector2(8.80711, 2.73488)
 texture = ExtResource("5_uls6n")
