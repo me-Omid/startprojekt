@@ -1,6 +1,6 @@
 [gd_scene load_steps=29 format=3 uid="uid://pbuqx0utbwrf"]
 
-[ext_resource type="Script" path="res://Assets/Szenes/Player/player.gd" id="1_ip2cd"]
+[ext_resource type="Script" uid="uid://di0igcox72t5" path="res://Assets/Szenes/Player/player.gd" id="1_ip2cd"]
 [ext_resource type="Texture2D" uid="uid://dmcdbc60bk5to" path="res://Assets/Pixel Adventure/Main Characters/Mask Dude/Run (32x32).png" id="2_hhwoo"]
 [ext_resource type="Texture2D" uid="uid://q1av15pyklpi" path="res://Assets/Pixel Adventure/Main Characters/Mask Dude/Idle (32x32).png" id="2_ip2cd"]
 

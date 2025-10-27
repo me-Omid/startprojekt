@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=12 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_25xif"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Szenes/Player/player.tscn" id="2_u0vmo"]
@@ -6,12 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://dwvif7muxf7cw" path="res://Assets/Background/Clouds 5/1.png" id="4_ulyie"]
 [ext_resource type="Texture2D" uid="uid://suk4a1rufj38" path="res://Assets/Background/Clouds 5/5.png" id="5_jesk4"]
 [ext_resource type="Texture2D" uid="uid://o6gtfr8ey8w4" path="res://Assets/Pixel Adventure/Menu/Levels/01.png" id="6_3aw3h"]
-[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/Menu/Fonts/Tiny5-Regular.ttf" id="7_jywjs"]
-[ext_resource type="PackedScene" uid="uid://clriwf7sl1b20" path="res://Assets/Szenes/Coin/Coin.tscn" id="8_osb0y"]
-[ext_resource type="TileSet" uid="uid://bxa5iwvtk2fm8" path="res://Assets/Szenes/Coin/Coin_Tileset.tres" id="9_mcje3"]
-[ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Szenes/Level/coins.gd" id="10_gf8vi"]
+[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/MENUU/Fonts/Tiny5-Regular.ttf" id="7_jywjs"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0vmo"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jywjs"]
 texture = ExtResource("1_25xif")
 0:0/0 = 0
 0:0/0/z_index = 1
@@ -448,9 +445,9 @@ texture = ExtResource("1_25xif")
 
 [sub_resource type="TileSet" id="TileSet_3kbbq"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_u0vmo")
+sources/0 = SubResource("TileSetAtlasSource_jywjs")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kbbq"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_osb0y"]
 texture = ExtResource("3_3kbbq")
 0:0/0 = 0
 0:0/0/z_index = 1
@@ -458,9 +455,9 @@ texture = ExtResource("3_3kbbq")
 
 [sub_resource type="TileSet" id="TileSet_fkplb"]
 physics_layer_0/collision_layer = 1
-sources/10 = SubResource("TileSetAtlasSource_3kbbq")
+sources/10 = SubResource("TileSetAtlasSource_osb0y")
 
-[node name="Level1" type="Node2D"]
+[node name="LEVEL_1" type="Node2D"]
 
 [node name="Platform" type="TileMapLayer" parent="."]
 z_index = 1
@@ -526,20 +523,3 @@ offset_bottom = 109.0
 scale = Vector2(1.15068, 1.95186)
 theme_override_fonts/font = ExtResource("7_jywjs")
 text = "Dein Bro ist in Gefahr. Du musst ihn retten!"
-
-[node name="Node2D" type="Node2D" parent="."]
-
-[node name="Coin" parent="Node2D" instance=ExtResource("8_osb0y")]
-position = Vector2(-148, 340)
-
-[node name="Coin2" parent="Node2D" instance=ExtResource("8_osb0y")]
-position = Vector2(-29, 189)
-
-[node name="Coin3" parent="Node2D" instance=ExtResource("8_osb0y")]
-position = Vector2(-50, 180)
-
-[node name="Coins" type="TileMapLayer" parent="."]
-position = Vector2(4, 0)
-tile_map_data = PackedByteArray("AAD6/xUAAAAAAAAAAAD8/xUAAAAAAAAAAAD+/xUAAAAAAAAAAAAAABUAAAAAAAAAAAABABMAAAAAAAAAAAAAABMAAAAAAAAAAAD//xIAAAAAAAAAAAD+/xIAAAAAAAAAAAD9/xIAAAAAAAAAAAD8/xIAAAAAAAAAAAD7/xIAAAAAAAAAAAD6/xIAAAAAAAAAAAD5/xIAAAAAAAAAAAD4/xIAAAAAAAAAAAD3/xIAAAAAAAAAAAD2/xIAAAAAAAAAAAD1/xIAAAAAAAAAAAD1/xEAAAAAAAAAAAD0/xEAAAAAAAAAAADz/xEAAAAAAAAAAADy/xEAAAAAAAAAAADx/xEAAAAAAAAAAADw/xEAAAAAAAAAAADv/xEAAAAAAAAAAADu/xIAAAAAAAAAAADt/xMAAAAAAAAAAADt/xQAAAAAAAAAAADu/xQAAAAAAAAAAAA=")
-tile_set = ExtResource("9_mcje3")
-script = ExtResource("10_gf8vi")
