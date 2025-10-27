@@ -334,23 +334,24 @@ scale = Vector2(9.07639, 5.19753)
 texture = ExtResource("3_c8s5r")
 
 [node name="5" type="Sprite2D" parent="."]
-position = Vector2(434, -169)
-scale = Vector2(2.47814, 1.85802)
+position = Vector2(517.648, -169)
+scale = Vector2(2.76858, 1.85802)
 texture = ExtResource("4_c8s5r")
 
 [node name="6" type="Sprite2D" parent="."]
-position = Vector2(2832.2, -167.316)
-scale = Vector2(5.86388, 1.96718)
+position = Vector2(2850, -144.5)
+scale = Vector2(5.80208, 2.10802)
 texture = ExtResource("4_c8s5r")
 
 [node name="3" type="Sprite2D" parent="."]
-position = Vector2(762, 691)
-scale = Vector2(4.31771, 3.15123)
+position = Vector2(767.25, 693.75)
+scale = Vector2(4.33594, 3.13426)
 texture = ExtResource("5_strcb")
 
 [node name="7" type="Sprite2D" parent="."]
-position = Vector2(2125, 691.75)
-scale = Vector2(6.20486, 3.13117)
+z_index = 1
+position = Vector2(2217, 691.75)
+scale = Vector2(6.47222, 3.13117)
 texture = ExtResource("5_strcb")
 
 [node name="Player" parent="." instance=ExtResource("6_5yo5g")]
@@ -360,6 +361,6 @@ position = Vector2(7, 72)
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
 [node name="4" type="Sprite2D" parent="."]
-position = Vector2(3007.5, 690.25)
-scale = Vector2(3.78993, 3.14661)
+position = Vector2(3016.75, 693)
+scale = Vector2(3.69531, 3.12963)
 texture = ExtResource("5_strcb")
