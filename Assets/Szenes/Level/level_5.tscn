@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://cqnobvq45iqob"]
+[gd_scene load_steps=13 format=4 uid="uid://cqnobvq45iqob"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Pixel Adventure/Terrain/Terrain (16x16).png" id="2_ulqnt"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Pixel Adventure/Traps/Spikes/Idle.png" id="3_cajap"]
@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://dq516hpjhn77r" path="res://Assets/Pixel Adventure/Menu/Levels/05.png" id="5_opxct"]
 [ext_resource type="Texture2D" uid="uid://cq5hdrg1codgg" path="res://Assets/Background/Clouds 7/1.png" id="6_jm7us"]
 [ext_resource type="Texture2D" uid="uid://b4wf741fwxwtg" path="res://Assets/Background/Clouds 7/3.png" id="6_uxwa7"]
-[ext_resource type="Script" uid="uid://ccbi6da5c44r0" path="res://Assets/Szenes/Level/car.gd" id="7_cajap"]
-[ext_resource type="Texture2D" uid="uid://dfm6lfs8krbec" path="res://Assets/Car/Nissan.png" id="7_ulqnt"]
+[ext_resource type="TileSet" uid="uid://bxa5iwvtk2fm8" path="res://Assets/Szenes/Coin/Coin_Tileset.tres" id="7_ulqnt"]
+[ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Szenes/Coin/Coin_Tileset.gd" id="8_cajap"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rr8rw"]
 texture = ExtResource("2_ulqnt")
@@ -458,15 +458,6 @@ texture = ExtResource("3_cajap")
 physics_layer_0/collision_layer = 1
 sources/10 = SubResource("TileSetAtlasSource_msb5s")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cajap"]
-size = Vector2(606.93, 98.8732)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_15gf0"]
-size = Vector2(303.051, 81.3096)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_opxct"]
-size = Vector2(47.2646, 62.9457)
-
 [node name="ENDING" type="Node2D"]
 
 [node name="Platform" type="TileMapLayer" parent="."]
@@ -484,15 +475,18 @@ tile_set = SubResource("TileSet_rr8rw")
 use_kinematic_bodies = true
 
 [node name="Player" parent="." instance=ExtResource("4_15gf0")]
-position = Vector2(-354, 92)
+position = Vector2(2840, 250)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
 [node name="Label" type="Label" parent="Player/Camera2D"]
-offset_left = -27.5
-offset_top = -46.5
-offset_right = 30.5
-offset_bottom = -23.5
+offset_left = -144.0
+offset_top = -80.5
+offset_right = -86.0
+offset_bottom = -31.5
+theme_override_font_sizes/font_size = 6
+text = "Leben:
+"
 
 [node name="02" type="Sprite2D" parent="."]
 position = Vector2(-356, 40)
@@ -515,23 +509,8 @@ offset_bottom = 208.0
 scale = Vector2(0.867123, 0.83976)
 texture = ExtResource("6_uxwa7")
 
-[node name="car" type="CharacterBody2D" parent="."]
-position = Vector2(2938, 345)
-scale = Vector2(0.349098, 0.438077)
-script = ExtResource("7_cajap")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="car"]
-physics_interpolation_mode = 1
-position = Vector2(7.92627, 43.2186)
-shape = SubResource("RectangleShape2D_cajap")
-
-[node name="Sprite2D" type="Sprite2D" parent="car"]
-texture = ExtResource("7_ulqnt")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="car"]
-position = Vector2(-43.0942, -31.2001)
-shape = SubResource("RectangleShape2D_15gf0")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="car"]
-position = Vector2(-268.297, -21.4728)
-shape = SubResource("RectangleShape2D_opxct")
+[node name="Coins" type="TileMapLayer" parent="."]
+position = Vector2(-2, 5)
+tile_map_data = PackedByteArray("AAC0ABUAAAAAAAAAAAC2ABUAAAAAAAAAAAC4ABUAAAAAAAAAAAC6ABUAAAAAAAAAAAC8ABUAAAAAAAAAAAC+ABUAAAAAAAAAAADAABUAAAAAAAAAAADCABUAAAAAAAAAAADEABUAAAAAAAAAAADGABUAAAAAAAAAAADIABUAAAAAAAAAAAA=")
+tile_set = ExtResource("7_ulqnt")
+script = ExtResource("8_cajap")

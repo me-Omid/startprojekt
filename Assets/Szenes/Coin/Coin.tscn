@@ -1,7 +1,7 @@
 [gd_scene load_steps=15 format=3 uid="uid://clriwf7sl1b20"]
 
 [ext_resource type="Texture2D" uid="uid://b5yif7qmj4rtb" path="res://Assets/Sprites/coin.png" id="1_5ipce"]
-[ext_resource type="Script" uid="uid://brqnwvsn0o4sp" path="res://Assets/Szenes/Coin/coin.gd" id="1_kirdm"]
+[ext_resource type="Script" uid="uid://brqnwvsn0o4sp" path="res://Assets/Szenes/Coin/Coin.gd" id="1_kirdm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ipce"]
 atlas = ExtResource("1_5ipce")
