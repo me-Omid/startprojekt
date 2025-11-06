@@ -12,10 +12,6 @@ func _ready():
 	var current_position = platform.position
 	var direction = 0  # vorher deklarieren
 
-
-		
-
-
 	for i in range(platform_count):
 		var p = platform.duplicate()
 		p.position = current_position
