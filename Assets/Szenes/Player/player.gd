@@ -43,9 +43,9 @@ func _physics_process(delta: float) -> void:
 	# Kollisionen prüfen
 	for i in range(get_slide_collision_count()):
 		var col = get_slide_collision(i)
-		if col.get_collider().name == "Spike" or col.get_collider().name == "Hitbox":
+		if col.get_collider().name == "Spike" or col.get_collider().name == "hitbox":
 			global_position = start_position
-			$AudioStreamPlayer2D2.play()
+			$death.play()
 			is_player_alive = true
 			double_jump = 1
 

@@ -504,7 +504,7 @@ texture = ExtResource("4_ulyie")
 
 [node name="TextureRect2" type="TextureRect" parent="."]
 offset_left = 1062.0
-offset_top = 322.00003
+offset_top = 322.0
 offset_right = 2898.0
 offset_bottom = 1078.0
 rotation = 3.11572
