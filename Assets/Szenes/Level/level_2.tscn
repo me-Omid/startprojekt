@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://prfbr8cx7yti" path="res://Assets/Sound/Kamil_Kazimierczak_Fast_Furious_5_Soundtrack_Marcelo_D2_Claudia.wav" id="5_3yta7"]
 [ext_resource type="Texture2D" uid="uid://8sbyni0vyg2n" path="res://Assets/Background/Clouds 3/1.png" id="5_7fmsb"]
 [ext_resource type="Texture2D" uid="uid://ddp2wu1b0j3m2" path="res://Assets/Background/Clouds 3/3.png" id="6_7fmsb"]
-[ext_resource type="Script" uid="uid://f6eh8eexye1q" path="res://Assets/Szenes/Level/hitbox.gd" id="8_y303a"]
+[ext_resource type="Script" uid="uid://bdfjghc2eep78" path="res://Assets/Szenes/Level/hitbox02.gd" id="8_8et5b"]
 [ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/Sound/death.mp3" id="9_8et5b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5fb4i"]
@@ -331,7 +331,7 @@ position = Vector2(-1, 1.5)
 scale = Vector2(6.5097, -1.6912)
 
 [node name="death" type="AudioStreamPlayer2D" parent="Player"]
-position = Vector2(-56.5, -41)
+position = Vector2(-54, -41)
 scale = Vector2(0.25, 0.25)
 stream = ExtResource("5_3yta7")
 
@@ -383,7 +383,7 @@ region_enabled = true
 region_rect = Rect2(272.894, 128.908, 46.1322, 14.18)
 
 [node name="hitbox" type="Area2D" parent="."]
-script = ExtResource("8_y303a")
+script = ExtResource("8_8et5b")
 
 [node name="hitbox" type="CollisionShape2D" parent="hitbox"]
 position = Vector2(1635, 923.5)
