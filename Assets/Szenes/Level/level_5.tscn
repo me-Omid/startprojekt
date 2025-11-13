@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://cqnobvq45iqob"]
+[gd_scene load_steps=15 format=4 uid="uid://cqnobvq45iqob"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Pixel Adventure/Terrain/Terrain (16x16).png" id="2_ulqnt"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Pixel Adventure/Traps/Spikes/Idle.png" id="3_cajap"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dq516hpjhn77r" path="res://Assets/Pixel Adventure/Menu/Levels/05.png" id="5_opxct"]
 [ext_resource type="Texture2D" uid="uid://cq5hdrg1codgg" path="res://Assets/Background/Clouds 7/1.png" id="6_jm7us"]
 [ext_resource type="Texture2D" uid="uid://b4wf741fwxwtg" path="res://Assets/Background/Clouds 7/3.png" id="6_uxwa7"]
-[ext_resource type="Script" uid="uid://ccbi6da5c44r0" path="res://Assets/Szenes/Level/car.gd" id="7_cajap"]
+[ext_resource type="Script" uid="uid://b17tr2bn4bi6r" path="res://Assets/Szenes/Level/car.gd" id="7_cajap"]
 [ext_resource type="Texture2D" uid="uid://dfm6lfs8krbec" path="res://Assets/Car/Nissan.png" id="7_ulqnt"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/pause_menu.tscn" id="9_15gf0"]
 
@@ -460,13 +460,7 @@ physics_layer_0/collision_layer = 1
 sources/10 = SubResource("TileSetAtlasSource_msb5s")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cajap"]
-size = Vector2(606.93, 98.8732)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_15gf0"]
-size = Vector2(303.051, 81.3096)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_opxct"]
-size = Vector2(47.2646, 62.9457)
+size = Vector2(80, 12.7389145)
 
 [node name="Game" type="Node2D"]
 
@@ -485,7 +479,7 @@ tile_set = SubResource("TileSet_rr8rw")
 use_kinematic_bodies = true
 
 [node name="Player" parent="." instance=ExtResource("4_15gf0")]
-position = Vector2(-359, 119)
+position = Vector2(2720, 336)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
@@ -520,26 +514,26 @@ texture = ExtResource("6_uxwa7")
 offset_right = 8.0
 offset_bottom = 8.0
 
-[node name="car" type="CharacterBody2D" parent="."]
-position = Vector2(2963, 345)
-scale = Vector2(0.349098, 0.438077)
+[node name="car" type="Area2D" parent="."]
+position = Vector2(2976, 328)
+scale = Vector2(0.5, 0.628)
 script = ExtResource("7_cajap")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="car"]
-physics_interpolation_mode = 1
-position = Vector2(7.92627, 43.2186)
-shape = SubResource("RectangleShape2D_cajap")
 
 [node name="Sprite2D" type="Sprite2D" parent="car"]
 texture = ExtResource("7_ulqnt")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="car"]
-position = Vector2(-43.0942, -31.2001)
-shape = SubResource("RectangleShape2D_15gf0")
+[node name="StaticBody2D" type="StaticBody2D" parent="car"]
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="car"]
-position = Vector2(-268.297, -21.4728)
-shape = SubResource("RectangleShape2D_opxct")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="car/StaticBody2D"]
+position = Vector2(-96, -63.694244)
+polygon = PackedVector2Array(0, 0, -16, 0, -112, 38.216553, -144, 38.216553, -144, 0, -192, 0, -208, 63.694244, -208, 152.86624, 432, 152.86624, 432, 101.9108, 384, 76.433136, 304, 63.694244, 208, 50.955414, 112, -12.738861, 112, 140.12741, 0, 140.12741)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="car"]
+position = Vector2(-40, 57.32489)
+shape = SubResource("RectangleShape2D_cajap")
+
+[node name="Camera2D" type="Camera2D" parent="car"]
+position_smoothing_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -549,3 +543,5 @@ offset_left = 16.0
 offset_top = -237.0
 offset_right = 16.0
 offset_bottom = -237.0
+
+[connection signal="body_entered" from="car" to="car" method="_on_body_entered"]
