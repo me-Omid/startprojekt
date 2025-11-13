@@ -1,12 +1,9 @@
-[gd_scene load_steps=22 format=3 uid="uid://fkod1gu718tt"]
+[gd_scene load_steps=19 format=3 uid="uid://fkod1gu718tt"]
 
 [ext_resource type="Script" uid="uid://di0igcox72t5" path="res://Assets/Szenes/Player/player.gd" id="1_3ha4y"]
 [ext_resource type="Texture2D" uid="uid://d2twas6sbh6jg" path="res://Assets/Sprites/player.png" id="1_vt08k"]
 [ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/Sound/death.mp3" id="2_tbs5h"]
 [ext_resource type="AudioStream" uid="uid://prfbr8cx7yti" path="res://Assets/Sound/Kamil_Kazimierczak_Fast_Furious_5_Soundtrack_Marcelo_D2_Claudia.wav" id="3_ll8mq"]
-[ext_resource type="AudioStream" uid="uid://tcrbyb8uebm1" path="res://Assets/Sound/shortest run.mp3" id="5_hfkuc"]
-[ext_resource type="AudioStream" uid="uid://dh2f2y8towji4" path="res://Assets/Sound/jump.mp3" id="6_0m24c"]
-[ext_resource type="AudioStream" uid="uid://dfcrdtjfqqw3n" path="res://Assets/Sound/doublejump.mp3" id="7_b8bkm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ilhq"]
 atlas = ExtResource("1_vt08k")
@@ -135,14 +132,3 @@ shape = SubResource("RectangleShape2D_3ha4y")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_ll8mq")
-
-[node name="Running" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("5_hfkuc")
-
-[node name="Jumping" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("6_0m24c")
-volume_db = 24.0
-
-[node name="double_jump" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_b8bkm")
-volume_db = 22.714

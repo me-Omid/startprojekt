@@ -22,18 +22,14 @@ func _physics_process(delta: float) -> void:
 	# Springen
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-		$Jumping.play()
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor() == false and double_jump > 0:
 		velocity.y = JUMP_VELOCITY
 		double_jump = 0
-		$double_jump.play()
 
 	# Bewegung links/rechts
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
 		velocity.x = direction * SPEED
-		if($Running.playing == false and is_on_floor()):
-			$Running.play()
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
@@ -43,9 +39,9 @@ func _physics_process(delta: float) -> void:
 	# Kollisionen prüfen
 	for i in range(get_slide_collision_count()):
 		var col = get_slide_collision(i)
-		if col.get_collider().name == "Spike" or col.get_collider().name == "hitbox":
+		if col.get_collider().name == "Spike":
 			global_position = start_position
-			$death.play()
+			$AudioStreamPlayer2D2.play()
 			is_player_alive = true
 			double_jump = 1
 

@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://ctucgp4cjefht"]
 
-[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/MENUU/Fonts/Tiny5-Regular.ttf" id="1_kcx21"]
+[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Szenes/Menu/Fonts/Tiny5-Regular.ttf" id="1_kcx21"]
 [ext_resource type="Script" uid="uid://bffbd3oyqh11r" path="res://Assets/Szenes/Menu/main_menu.gd" id="1_vxgim"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhts7"]
@@ -41,14 +41,14 @@ offset_right = 349.0
 offset_bottom = 306.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.60395175, 0.6620869)
+scale = Vector2(0.603952, 0.662087)
 theme_override_constants/separation = 30
 
 [node name="Start" type="Button" parent="Container"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.415686, 0.423529, 0.843137, 0.729412)
+theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
 theme_override_constants/h_separation = 20
 theme_override_fonts/font = ExtResource("1_kcx21")
 theme_override_font_sizes/font_size = 60
@@ -58,8 +58,8 @@ text = "START"
 [node name="Team" type="Button" parent="Container"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.415686, 0.423529, 0.843137, 0.729412)
+theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
 theme_override_constants/h_separation = 20
 theme_override_fonts/font = ExtResource("1_kcx21")
 theme_override_font_sizes/font_size = 60
@@ -69,13 +69,13 @@ text = "TEAM"
 [node name="Exit" type="Button" parent="Container"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.415686, 0.423529, 0.843137, 0.729412)
+theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
 theme_override_constants/h_separation = 20
 theme_override_fonts/font = ExtResource("1_kcx21")
 theme_override_font_sizes/font_size = 60
-theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kcx21")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
 text = "EXIT"
 
 [connection signal="pressed" from="Container/Start" to="." method="_on_start_pressed"]
