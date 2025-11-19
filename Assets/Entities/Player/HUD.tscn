@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://de5rh3a23350f"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lifes" type="Label" parent="." groups=["HUD"]]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 64
+text = "Leben: 0"
+
+[node name="Jumps" type="Label" parent="." groups=["HUD"]]
+layout_mode = 0
+offset_top = 72.0
+offset_right = 400.0
+offset_bottom = 160.0
+theme_override_font_sizes/font_size = 64
+text = "Sprünge: 0+0"
+
+[node name="Coins" type="Label" parent="." groups=["HUD"]]
+layout_mode = 0
+offset_top = 152.0
+offset_right = 319.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 64
+text = "Münzen: 0"
