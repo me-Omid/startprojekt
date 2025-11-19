@@ -6,6 +6,7 @@ var double_jump = 1
 var is_player_alive = true
 
 @onready var player_animation: AnimatedSprite2D = $AnimatedSprite2D
+
 var start_position: Vector2
 
 
@@ -14,6 +15,10 @@ func _ready() -> void:
 	$AudioStreamPlayer2D.play()
 
 func _physics_process(delta: float) -> void:
+	if (get_node("Camera2D/Hud")):
+		get_node("Camera2D/Hud/Lifes").text = "Leben: " + str(Global.lifes)
+		get_node("Camera2D/Hud/Jumps").text = "Sprünge: " + str(Global.double_jumps) + "+" + str(double_jump)
+		get_node("Camera2D/Hud/Coins").text = "Münzen: " + str(Global.coins)
 	
 	# Gravitation
 	if not is_on_floor():

@@ -1,33 +1,19 @@
-[gd_scene format=3 uid="uid://bxkocjrpv20ld"]
+[gd_scene load_steps=3 format=3 uid="uid://bxkocjrpv20ld"]
+
+[ext_resource type="Script" uid="uid://bl0amj1lxt76j" path="res://Assets/Scenes/Menu/Shop/shop.gd" id="1_ekt84"]
+[ext_resource type="PackedScene" uid="uid://de5rh3a23350f" path="res://Assets/Entities/Player/HUD.tscn" id="2_g6xel"]
 
 [node name="Shop" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 165.0
-offset_top = 206.0
-offset_right = 165.0
-offset_bottom = 206.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ekt84")
 
-[node name="ItemList" type="ItemList" parent="."]
+[node name="Hud" parent="." groups=["HUD"] instance=ExtResource("2_g6xel")]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -70.5
-offset_top = -63.0
-offset_right = 70.5
-offset_bottom = 63.0
-grow_horizontal = 2
-grow_vertical = 2
-item_count = 2
-item_0/text = "1UP"
-item_1/text = "2UP"
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
@@ -36,10 +22,59 @@ anchor_left = 0.5
 anchor_top = 0.246
 anchor_right = 0.5
 anchor_bottom = 0.246
-offset_left = -155.0
-offset_top = -5.408
-offset_right = 140.0
-offset_bottom = 36.592
+offset_left = -185.0
+offset_top = -5.4080048
+offset_right = 170.0
+offset_bottom = 36.591995
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 30
-text = "Inconvenience Store"
+text = "Unnecessary Necessities"
+
+[node name="Btn_Buy_Jump" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = -16.0
+offset_right = 104.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Extra Double Jump"
+
+[node name="Btn_Buy_Life" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = 28.0
+offset_right = 104.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "1up"
+
+[node name="Btn_Exit" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = 72.0
+offset_right = 104.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Exit"
+
+[connection signal="pressed" from="Btn_Buy_Jump" to="." method="_on_btn_buy_jump_pressed"]
+[connection signal="pressed" from="Btn_Buy_Life" to="." method="_on_btn_buy_life_pressed"]
+[connection signal="pressed" from="Btn_Exit" to="." method="_on_btn_exit_pressed"]

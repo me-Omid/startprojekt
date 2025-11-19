@@ -1,6 +1,6 @@
 extends TileMapLayer
 
-const COIN = preload("res://Assets/Szenes/Coin/Coin.tscn")
+const COIN = preload("res://Assets/Entities/Coin/Coin.tscn")
 
 func _ready() -> void:
 	var cells = get_used_cells()
