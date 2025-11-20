@@ -482,7 +482,7 @@ tile_set = SubResource("TileSet_rr8rw")
 use_kinematic_bodies = true
 
 [node name="Player" parent="." groups=["HUD"] instance=ExtResource("3_tokdd")]
-position = Vector2(-350, 239)
+position = Vector2(2858, 240)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
@@ -553,5 +553,14 @@ offset_bottom = -237.0
 tile_map_data = PackedByteArray("AACsABIAAAAAAAAAAAA=")
 tile_set = ExtResource("11_8ejnh")
 script = ExtResource("12_m2fe3")
+
+[node name="Transition" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Transition"]
+offset_left = -824.0
+offset_top = -92.0
+offset_right = -568.0
+offset_bottom = 42.0
+color = Color(0, 0, 0, 1)
 
 [connection signal="body_entered" from="car" to="car" method="_on_body_entered"]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://b5sf34peeh5ev"]
+
+[ext_resource type="Texture2D" uid="uid://cflt83e4aki3f" path="res://Assets/Sprites/button_atlas_texture.tres" id="1_rs8bk"]
+[ext_resource type="Texture2D" uid="uid://cvhf1627dc8yl" path="res://Assets/Sprites/Button.png" id="2_airrf"]
+[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="3_wvmai"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_airrf"]
+atlas = ExtResource("2_airrf")
+region = Rect2(969, 668, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs8bk"]
+atlas = ExtResource("2_airrf")
+region = Rect2(759, 668, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uba4d"]
+atlas = ExtResource("2_airrf")
+region = Rect2(1389, 668, 182, 189)
+
+[node name="LevelButton" type="TextureButton"]
+custom_minimum_size = Vector2(50, 50)
+offset_right = 65.0
+offset_bottom = 68.0
+texture_normal = ExtResource("1_rs8bk")
+texture_pressed = SubResource("AtlasTexture_airrf")
+texture_hover = SubResource("AtlasTexture_rs8bk")
+texture_disabled = SubResource("AtlasTexture_uba4d")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="NumberLabel" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 10.0
+offset_right = 2.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.6901961, 0.8627451, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_wvmai")
+theme_override_font_sizes/font_size = 35
+text = "2
+"
+horizontal_alignment = 1
+vertical_alignment = 1

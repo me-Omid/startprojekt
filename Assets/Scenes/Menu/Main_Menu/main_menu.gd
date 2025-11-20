@@ -11,17 +11,21 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _on_button_2_pressed() -> void:
-	get_tree().change_scene_to_file("res://Assets/Szenes/Level/level_1.tscn")
+func _on_btn_tutorial_pressed() -> void:
+	get_tree().change_scene_to_file("res://Assets/Scenes/Level/Level_0/Level_0.tscn")
 
 
-func _on_button_pressed() -> void:
-	pass # Replace with function body.
+func _on_btn_start_pressed() -> void:
+	get_tree().change_scene_to_file("res://Assets/Scenes/Level/Level_1/level_1.tscn")
 
 
-func _on_button_3_pressed() -> void:
-	get_tree().change_scene_to_file("res://Assets/Szenes/Level/Level_0.tscn")
+func _on_btn_level_pressed() -> void:
+	get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
 
 
-func _on_button_4_pressed() -> void:
-	get_tree().quit()# Replace with function body.
+func _on_btn_team_pressed() -> void:
+	get_tree().change_scene_to_file("")
+
+
+func _on_btn_exit_pressed() -> void:
+	get_tree().quit()

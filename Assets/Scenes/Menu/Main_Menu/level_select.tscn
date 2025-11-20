@@ -1,0 +1,134 @@
+[gd_scene load_steps=15 format=3 uid="uid://wgibup5wvuyu"]
+
+[ext_resource type="Texture2D" uid="uid://b1fsq2p2upjr3" path="res://Assets/Scenes/Menu/Main_Menu/WhatsApp Image 2025-10-16 at 08.59.43.jpeg" id="1_nsunl"]
+[ext_resource type="Script" uid="uid://c6raylhl3aat8" path="res://Assets/Scenes/Menu/Main_Menu/level_select.gd" id="1_vquwc"]
+[ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="2_di8c7"]
+[ext_resource type="Texture2D" uid="uid://cvhf1627dc8yl" path="res://Assets/Sprites/Button.png" id="3_plvu6"]
+[ext_resource type="PackedScene" uid="uid://cyujpax8bru4m" path="res://Assets/Scenes/Menu/Main_Menu/level_button.tscn" id="4_pptee"]
+[ext_resource type="PackedScene" uid="uid://b5sf34peeh5ev" path="res://Assets/Scenes/Menu/Main_Menu/level_button2.tscn" id="6_rpxvo"]
+[ext_resource type="PackedScene" uid="uid://cs4mb0rmjwobk" path="res://Assets/Scenes/Menu/Main_Menu/level_button3.tscn" id="7_0354k"]
+[ext_resource type="PackedScene" uid="uid://csn4o5hyuxhlf" path="res://Assets/Scenes/Menu/Main_Menu/level_button4.tscn" id="8_5bhjh"]
+[ext_resource type="PackedScene" uid="uid://dd0jlixqm6p2e" path="res://Assets/Scenes/Menu/Main_Menu/level_button5.tscn" id="9_c2mts"]
+
+[sub_resource type="Theme" id="Theme_rpxvo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0354k"]
+atlas = ExtResource("3_plvu6")
+region = Rect2(197, 2716, 190, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpxvo"]
+atlas = ExtResource("3_plvu6")
+region = Rect2(606, 2716, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bhjh"]
+atlas = ExtResource("3_plvu6")
+region = Rect2(401, 2716, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uba4d"]
+atlas = ExtResource("3_plvu6")
+region = Rect2(1389, 668, 182, 189)
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vquwc")
+
+[node name="background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_nsunl")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -226.0
+offset_right = 216.0
+offset_bottom = -163.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_rpxvo")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.3973722, 0.00033588646, 0.00018431671, 1)
+theme_override_colors/font_outline_color = Color(18.892157, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_di8c7")
+theme_override_font_sizes/font_size = 56
+text = "LEVEL SELECT"
+
+[node name="BackButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 247.0
+offset_top = -227.0
+offset_right = 357.0
+offset_bottom = -139.5
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_0354k")
+texture_pressed = SubResource("AtlasTexture_rpxvo")
+texture_hover = SubResource("AtlasTexture_5bhjh")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -309.0
+offset_top = -4.0
+offset_right = 44.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+theme_override_constants/h_separation = 24
+columns = 6
+
+[node name="LevelButton1" parent="GridContainer" instance=ExtResource("4_pptee")]
+layout_mode = 2
+texture_disabled = SubResource("AtlasTexture_uba4d")
+
+[node name="LevelButton 2" parent="GridContainer" instance=ExtResource("6_rpxvo")]
+layout_mode = 2
+
+[node name="LevelButton 3" parent="GridContainer" instance=ExtResource("7_0354k")]
+layout_mode = 2
+
+[node name="LevelButton 4" parent="GridContainer" instance=ExtResource("8_5bhjh")]
+layout_mode = 2
+
+[node name="LevelButton 5" parent="GridContainer" instance=ExtResource("9_c2mts")]
+layout_mode = 2
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="GridContainer/LevelButton1" to="." method="_on_level_button_1_pressed"]
+[connection signal="pressed" from="GridContainer/LevelButton 2" to="." method="_on_level_button_2_pressed"]
+[connection signal="pressed" from="GridContainer/LevelButton 3" to="." method="_on_level_button_3_pressed"]
+[connection signal="pressed" from="GridContainer/LevelButton 4" to="." method="_on_level_button_4_pressed"]
+[connection signal="pressed" from="GridContainer/LevelButton 5" to="." method="_on_level_button_5_pressed"]

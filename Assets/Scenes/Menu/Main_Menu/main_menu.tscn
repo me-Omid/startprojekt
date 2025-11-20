@@ -1,32 +1,7 @@
 [gd_scene load_steps=18 format=4 uid="uid://d2ss3yect7wsg"]
 
+[ext_resource type="Script" uid="uid://ca5401rncmytr" path="res://Assets/Scenes/Menu/Main_Menu/main_menu.gd" id="1_4g0sk"]
 [ext_resource type="Texture2D" uid="uid://b1fsq2p2upjr3" path="res://Assets/Scenes/Menu/Main_Menu/WhatsApp Image 2025-10-16 at 08.59.43.jpeg" id="1_5vng7"]
-
-[sub_resource type="GDScript" id="GDScript_7l2ko"]
-script/source = "extends Control
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_button_2_pressed() -> void:
-	get_tree().change_scene_to_file(\"res://Assets/Szenes/Level/level_1.tscn\")
-
-
-func _on_button_pressed() -> void:
-	pass # Replace with function body.
-
-
-func _on_button_3_pressed() -> void:
-	get_tree().quit()
-"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4g0sk"]
 texture = ExtResource("1_5vng7")
@@ -696,7 +671,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
-script = SubResource("GDScript_7l2ko")
+script = ExtResource("1_4g0sk")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -726,7 +701,7 @@ offset_bottom = 275.0
 grow_horizontal = 2
 theme_override_constants/separation = 30
 
-[node name="Button3" type="Button" parent="VBoxContainer"]
+[node name="Btn_Tutorial" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
@@ -740,7 +715,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_jix8l")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fu7sn")
 text = "TUTORIAL"
 
-[node name="Button2" type="Button" parent="VBoxContainer"]
+[node name="Btn_Start" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
@@ -754,7 +729,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_jix8l")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fu7sn")
 text = "START"
 
-[node name="Button5" type="Button" parent="VBoxContainer"]
+[node name="Btn_Level" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
@@ -768,7 +743,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_jix8l")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fu7sn")
 text = "LEVELS"
 
-[node name="Button" type="Button" parent="VBoxContainer"]
+[node name="Btn_Team" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
@@ -782,7 +757,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_jix8l")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fu7sn")
 text = "TEAM"
 
-[node name="Button4" type="Button" parent="VBoxContainer"]
+[node name="Btn_Exit" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 0.984314, 1, 1)
@@ -817,7 +792,8 @@ text = "Jump  ´n  Furious"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="VBoxContainer/Btn_Tutorial" to="." method="_on_btn_tutorial_pressed"]
+[connection signal="pressed" from="VBoxContainer/Btn_Start" to="." method="_on_btn_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Btn_Level" to="." method="_on_btn_level_pressed"]
+[connection signal="pressed" from="VBoxContainer/Btn_Team" to="." method="_on_btn_team_pressed"]
+[connection signal="pressed" from="VBoxContainer/Btn_Exit" to="." method="_on_btn_exit_pressed"]
