@@ -16,9 +16,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if (get_node("Camera2D/Hud")):
-		get_node("Camera2D/Hud/Lifes").text = "Leben: " + str(Global.lifes)
-		get_node("Camera2D/Hud/Jumps").text = "Sprünge: " + str(Global.double_jumps) + "+" + str(double_jump)
-		get_node("Camera2D/Hud/Coins").text = "Münzen: " + str(Global.coins)
+		get_node("Camera2D/Hud/Lifes").text = "LIFE: " + str(Global.lifes)
+		get_node("Camera2D/Hud/Jumps").text = "DOUBLE JUMP: " + str(Global.double_jumps) + "+" + str(double_jump)
+		get_node("Camera2D/Hud/Coins").text = "COINS: " + str(Global.coins)
 	
 	# Gravitation
 	if not is_on_floor():
