@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=18 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_25xif"]
 [ext_resource type="Script" uid="uid://cwi07a1g7lllg" path="res://Assets/Scenes/Level/Level_1/level_1.gd" id="1_mcje3"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://o6gtfr8ey8w4" path="res://Assets/Sprites/Pixel Adventure/Menu/Levels/01.png" id="6_3aw3h"]
 [ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="7_jywjs"]
 [ext_resource type="Script" uid="uid://veiumhthpbf" path="res://Assets/Scenes/Level/Level_1/path_2d.gd" id="9_gf8vi"]
+[ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="10_ktw20"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u0vmo"]
 texture = ExtResource("1_25xif")
@@ -631,3 +632,12 @@ one_way_collision = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Path2D3/PathFollow2D"]
 remote_path = NodePath("../animiert")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("10_ktw20")]
+visible = false
+offset_left = 16.0
+offset_top = -237.0
+offset_right = 16.0
+offset_bottom = -237.0

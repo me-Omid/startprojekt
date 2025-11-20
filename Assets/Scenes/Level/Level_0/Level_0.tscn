@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=4 uid="uid://bv3m3momqe25g"]
+[gd_scene load_steps=17 format=4 uid="uid://bv3m3momqe25g"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_e3nmm"]
 [ext_resource type="Texture2D" uid="uid://dwvif7muxf7cw" path="res://Assets/Sprites/Background/Clouds 5/1.png" id="2_g7j26"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="3_fgqab"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="4_cohsb"]
 [ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/SFX/death.mp3" id="6_3en3q"]
+[ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="6_e3nmm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vtv6k"]
 texture = ExtResource("1_e3nmm")
@@ -830,3 +831,12 @@ shape = SubResource("RectangleShape2D_ovl8t")
 position = Vector2(-56.5, -41)
 scale = Vector2(0.25, 0.25)
 stream = ExtResource("6_3en3q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("6_e3nmm")]
+visible = false
+offset_left = 16.0
+offset_top = -237.0
+offset_right = 16.0
+offset_bottom = -237.0

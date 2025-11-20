@@ -463,7 +463,7 @@ physics_layer_0/collision_layer = 1
 sources/10 = SubResource("TileSetAtlasSource_msb5s")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cajap"]
-size = Vector2(80, 12.7389145)
+size = Vector2(80, 12.7389)
 
 [node name="Game" type="Node2D"]
 
@@ -526,11 +526,11 @@ texture = ExtResource("8_jdrkg")
 [node name="StaticBody2D" type="StaticBody2D" parent="car"]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="car/StaticBody2D"]
-position = Vector2(-96, -63.694244)
-polygon = PackedVector2Array(0, 0, -16, 0, -112, 38.216553, -144, 38.216553, -144, 0, -192, 0, -208, 63.694244, -208, 152.86624, 432, 152.86624, 432, 101.9108, 384, 76.433136, 304, 63.694244, 208, 50.955414, 112, -12.738861, 112, 140.12741, 0, 140.12741)
+position = Vector2(-96, -63.6942)
+polygon = PackedVector2Array(0, 0, -16, 0, -112, 38.2166, -144, 38.2166, -144, 0, -192, 0, -208, 63.6942, -208, 152.866, 432, 152.866, 432, 101.911, 384, 76.4331, 304, 63.6942, 208, 50.9554, 112, -12.7389, 112, 140.127, 0, 140.127)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="car"]
-position = Vector2(-40, 57.32489)
+position = Vector2(-40, 57.3249)
 shape = SubResource("RectangleShape2D_cajap")
 
 [node name="Camera2D" type="Camera2D" parent="car"]

@@ -1,14 +1,14 @@
 [gd_scene load_steps=16 format=4 uid="uid://ngykditchb18"]
 
-[ext_resource type="Script" uid="uid://d143tsyiwf7ic" path="res://Assets/Szenes/Level/Scripts/level_2.gd" id="1_5fb4i"]
-[ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Jump 'n furious Sprites/Terrain/Terrain (16x16).png" id="1_amlbp"]
-[ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Szenes/Player/player.tscn" id="3_8frib"]
-[ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Jump 'n furious Sprites/Traps/Spikes/Idle.png" id="4_fkplb"]
-[ext_resource type="AudioStream" uid="uid://prfbr8cx7yti" path="res://Assets/Jump 'n furious Sprites/Sound/Kamil_Kazimierczak_Fast_Furious_5_Soundtrack_Marcelo_D2_Claudia.wav" id="5_3yta7"]
-[ext_resource type="Texture2D" uid="uid://8sbyni0vyg2n" path="res://Assets/Jump 'n furious Sprites/Background/Clouds 3/1.png" id="5_7fmsb"]
-[ext_resource type="Texture2D" uid="uid://ddp2wu1b0j3m2" path="res://Assets/Jump 'n furious Sprites/Background/Clouds 3/3.png" id="6_7fmsb"]
-[ext_resource type="Script" uid="uid://bdfjghc2eep78" path="res://Assets/Szenes/Level/Scripts/hitbox02.gd" id="8_8et5b"]
-[ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/Jump 'n furious Sprites/Sound/death.mp3" id="9_8et5b"]
+[ext_resource type="Script" uid="uid://d143tsyiwf7ic" path="res://Assets/Scenes/Level/Level_2/level_2.gd" id="1_5fb4i"]
+[ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_amlbp"]
+[ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="3_8frib"]
+[ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="4_fkplb"]
+[ext_resource type="AudioStream" uid="uid://prfbr8cx7yti" path="res://Assets/Music/Kamil_Kazimierczak_Fast_Furious_5_Soundtrack_Marcelo_D2_Claudia.wav" id="5_3yta7"]
+[ext_resource type="Texture2D" uid="uid://8sbyni0vyg2n" path="res://Assets/Sprites/Background/Clouds 3/1.png" id="5_7fmsb"]
+[ext_resource type="Texture2D" uid="uid://ddp2wu1b0j3m2" path="res://Assets/Sprites/Background/Clouds 3/3.png" id="6_7fmsb"]
+[ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/SFX/death.mp3" id="9_8et5b"]
+[ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="9_8twns"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5fb4i"]
 texture = ExtResource("1_amlbp")
@@ -383,7 +383,6 @@ region_enabled = true
 region_rect = Rect2(272.894, 128.908, 46.1322, 14.18)
 
 [node name="hitbox" type="Area2D" parent="."]
-script = ExtResource("8_8et5b")
 
 [node name="hitbox" type="CollisionShape2D" parent="hitbox"]
 position = Vector2(1635, 923.5)
@@ -393,3 +392,12 @@ shape = SubResource("RectangleShape2D_5fb4i")
 position = Vector2(-56.5, -41)
 scale = Vector2(0.25, 0.25)
 stream = ExtResource("9_8et5b")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("9_8twns")]
+visible = false
+offset_left = 16.0
+offset_top = -237.0
+offset_right = 16.0
+offset_bottom = -237.0

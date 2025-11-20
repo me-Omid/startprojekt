@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=4 uid="uid://chvhw6q7obnlp"]
+[gd_scene load_steps=11 format=4 uid="uid://chvhw6q7obnlp"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_6xmj4"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="2_ekya6"]
 [ext_resource type="Texture2D" uid="uid://ctjbwwxt005t4" path="res://Assets/Sprites/Background/Clouds 4/1.png" id="3_wa6hw"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="4_ekya6"]
 [ext_resource type="Texture2D" uid="uid://c6siwpny6g8mp" path="res://Assets/Sprites/Background/Clouds 4/4.png" id="5_uls6n"]
+[ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="6_4k0dy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uls6n"]
 texture = ExtResource("1_6xmj4")
@@ -341,3 +342,12 @@ position = Vector2(2234.85, -48.4764)
 rotation = -3.13994
 scale = Vector2(8.80711, 2.73488)
 texture = ExtResource("5_uls6n")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("6_4k0dy")]
+visible = false
+offset_left = 16.0
+offset_top = -237.0
+offset_right = 16.0
+offset_bottom = -237.0
