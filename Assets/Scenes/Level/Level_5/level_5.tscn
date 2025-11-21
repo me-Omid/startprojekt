@@ -463,7 +463,7 @@ physics_layer_0/collision_layer = 1
 sources/10 = SubResource("TileSetAtlasSource_msb5s")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cajap"]
-size = Vector2(80, 12.7389)
+size = Vector2(108, 146.49669)
 
 [node name="Game" type="Node2D"]
 
@@ -530,7 +530,7 @@ position = Vector2(-96, -63.6942)
 polygon = PackedVector2Array(0, 0, -16, 0, -112, 38.2166, -144, 38.2166, -144, 0, -192, 0, -208, 63.6942, -208, 152.866, 432, 152.866, 432, 101.911, 384, 76.4331, 304, 63.6942, 208, 50.9554, 112, -12.7389, 112, 140.127, 0, 140.127)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="car"]
-position = Vector2(-40, 57.3249)
+position = Vector2(-40, 7.961975)
 shape = SubResource("RectangleShape2D_cajap")
 
 [node name="Camera2D" type="Camera2D" parent="car"]
