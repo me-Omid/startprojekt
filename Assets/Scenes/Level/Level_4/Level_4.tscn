@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://csba0qpa4g35k"]
+[gd_scene load_steps=19 format=4 uid="uid://csba0qpa4g35k"]
 
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="1_c8s5r"]
 [ext_resource type="Script" uid="uid://vypvkik4hlvf" path="res://Assets/Scenes/Level/Level_4/level_4.gd" id="1_exlie"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b4wf741fwxwtg" path="res://Assets/Sprites/Background/Clouds 7/3.png" id="4_c8s5r"]
 [ext_resource type="Texture2D" uid="uid://b54by6ww37m7r" path="res://Assets/Sprites/Background/Clouds 6/4.png" id="5_strcb"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="6_5yo5g"]
+[ext_resource type="Script" uid="uid://b2nn53jy1krqa" path="res://Assets/Scenes/Level/Level_4/hitbox.gd" id="8_vr7uo"]
 [ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/SFX/death.mp3" id="9_5yo5g"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="9_pfrka"]
 
@@ -320,6 +321,20 @@ size = Vector2(46, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vqmwp"]
 size = Vector2(3730, 339)
 
+[sub_resource type="GDScript" id="GDScript_pfrka"]
+script/source = "extends Area2D
+# Auf der Hitbox (Area2D) Script
+func _ready():
+	connect(\"body_entered\", Callable(self, \"_on_body_entered\"))
+
+func _on_body_entered(body):
+	if body.name == \"Player\":  # oder body.is_in_group(\"Player\")
+		get_tree().change_scene_to_file(\"res://Assets/Scenes/Menu/Main_Menu/level_select.tscn\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vr7uo"]
+size = Vector2(283.984, 1568.33)
+
 [node name="Level_4" type="Node2D"]
 script = ExtResource("1_exlie")
 
@@ -390,6 +405,7 @@ region_enabled = true
 region_rect = Rect2(272.894, 128.908, 46.1322, 14.18)
 
 [node name="hitbox" type="Area2D" parent="."]
+script = ExtResource("8_vr7uo")
 
 [node name="hitbox" type="CollisionShape2D" parent="hitbox"]
 position = Vector2(2215, 1021.5)
@@ -408,3 +424,12 @@ offset_left = 16.0
 offset_top = -237.0
 offset_right = 16.0
 offset_bottom = -237.0
+
+[node name="hitbox2" type="Area2D" parent="."]
+position = Vector2(1887, 300)
+scale = Vector2(1.0388, 0.629971)
+script = SubResource("GDScript_pfrka")
+
+[node name="hitbox" type="CollisionShape2D" parent="hitbox2"]
+position = Vector2(2385.93, -469.863)
+shape = SubResource("RectangleShape2D_vr7uo")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://chvhw6q7obnlp"]
+[gd_scene load_steps=13 format=4 uid="uid://chvhw6q7obnlp"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_6xmj4"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="2_ekya6"]
@@ -311,6 +311,20 @@ texture = ExtResource("2_ekya6")
 physics_layer_0/collision_layer = 1
 sources/10 = SubResource("TileSetAtlasSource_4c57b")
 
+[sub_resource type="GDScript" id="GDScript_4k0dy"]
+script/source = "extends Area2D
+# Auf der Hitbox (Area2D) Script
+func _ready():
+	connect(\"body_entered\", Callable(self, \"_on_body_entered\"))
+
+func _on_body_entered(body):
+	if body.name == \"Player\":  # oder body.is_in_group(\"Player\")
+		get_tree().change_scene_to_file(\"res://Assets/Scenes/Menu/Main_Menu/level_select.tscn\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w5qmn"]
+size = Vector2(227, 637.25)
+
 [node name="Level_3" type="Node2D"]
 
 [node name="Platform" type="TileMapLayer" parent="."]
@@ -351,3 +365,12 @@ offset_left = 16.0
 offset_top = -237.0
 offset_right = 16.0
 offset_bottom = -237.0
+
+[node name="hitbox2" type="Area2D" parent="."]
+position = Vector2(778, 291)
+scale = Vector2(1.57505, -1.61985)
+script = SubResource("GDScript_4k0dy")
+
+[node name="hitbox" type="CollisionShape2D" parent="hitbox2"]
+position = Vector2(2347.5, 47.625)
+shape = SubResource("RectangleShape2D_w5qmn")

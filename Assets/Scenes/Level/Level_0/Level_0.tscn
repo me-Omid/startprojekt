@@ -1,10 +1,9 @@
-[gd_scene load_steps=17 format=4 uid="uid://bv3m3momqe25g"]
+[gd_scene load_steps=16 format=4 uid="uid://bv3m3momqe25g"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_e3nmm"]
 [ext_resource type="Texture2D" uid="uid://dwvif7muxf7cw" path="res://Assets/Sprites/Background/Clouds 5/1.png" id="2_g7j26"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="3_fgqab"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="4_cohsb"]
-[ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/SFX/death.mp3" id="6_3en3q"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="6_e3nmm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vtv6k"]
@@ -754,13 +753,11 @@ func _ready():
 
 func _on_body_entered(body):
 	if body.name == \"Player\":  # oder body.is_in_group(\"Player\")
-		body.global_position = body.start_position  # zurücksetzen
-		body.double_jump = 1
-		get_tree().change_scene_to_file(\"res://Assets/Szenes/MENU/main_menu (1).tscn\")
+		get_tree().change_scene_to_file(\"res://Assets/Scenes/Menu/Main_Menu/main_menu.tscn\")
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ovl8t"]
-size = Vector2(290, 637.25)
+size = Vector2(227, 637.25)
 
 [node name="Node2D" type="Node2D"]
 
@@ -824,13 +821,8 @@ THE SAME TIME TO JUMP AND RUN"
 script = SubResource("GDScript_mi3yu")
 
 [node name="hitbox" type="CollisionShape2D" parent="hitbox"]
-position = Vector2(2316, 47.625)
+position = Vector2(2347.5, 47.625)
 shape = SubResource("RectangleShape2D_ovl8t")
-
-[node name="death" type="AudioStreamPlayer2D" parent="hitbox"]
-position = Vector2(-56.5, -41)
-scale = Vector2(0.25, 0.25)
-stream = ExtResource("6_3en3q")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
