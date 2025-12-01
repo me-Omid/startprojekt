@@ -1,7 +1,7 @@
 extends Node2D  # Script auf Level_4
 
-var platform_count: int = 22
-var horizontal_spacing: float = 170
+var platform_count: int = 23
+var horizontal_spacing: float = 150
 var vertical_spacing: float = 80
 var min_y: float = 300   # untere Grenze (Boden-Nähe)
 var max_y: float = 400   # obere Grenze (höchste Plattform)

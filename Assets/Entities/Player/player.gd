@@ -9,10 +9,11 @@ var is_player_alive = true
 
 var start_position: Vector2
 
-
 func _ready() -> void:
 	start_position = global_position
-	$AudioStreamPlayer2D.play()
+	Global.start_position = global_position
+	$start_music.play()
+	
 
 func _physics_process(delta: float) -> void:
 	if (get_node("Camera2D/Hud")):
@@ -44,15 +45,23 @@ func _physics_process(delta: float) -> void:
 	# Kollisionen prüfen
 	for i in range(get_slide_collision_count()):
 		var col = get_slide_collision(i)
-		if col.get_collider().name == "Spike":
-			global_position = start_position
-			$AudioStreamPlayer2D2.play()
+		if col.get_collider().name == "ending":
+			$start_music.stop()
+			if $ending.playing:
+				print("Ending-Sound läuft gerade")
+			else:
+				$ending.play()
+		if col.get_collider().name == "Spike" or col.get_collider().name =="icy_atmosphere" or col.get_collider().name =="lava":
+			global_position = Global.start_position
+			$death.play()
 			is_player_alive = true
 			double_jump = 1
+			
+			
 
 
-	# Richtung der Animation ändern (links/rechts)
-	if direction != 0:
+	# Richtung der Animation ändern (links/rechts)			
+	if direction != 0:	
 		player_animation.flip_h = direction < 0
 
 	# Animation setzen
