@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d2twas6sbh6jg" path="res://Assets/Sprites/player.png" id="1_vt08k"]
 [ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/SFX/death.mp3" id="2_tbs5h"]
 [ext_resource type="AudioStream" uid="uid://prfbr8cx7yti" path="res://Assets/Music/Kamil_Kazimierczak_Fast_Furious_5_Soundtrack_Marcelo_D2_Claudia.wav" id="3_ll8mq"]
-[ext_resource type="AudioStream" uid="uid://c6v2syavo15lx" path="res://Assets/Music/ending.wav" id="5_t8o21"]
+[ext_resource type="AudioStream" uid="uid://ctrc7xckja6si" path="res://Assets/Music/ending.wav" id="5_t8o21"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ilhq"]
 atlas = ExtResource("1_vt08k")

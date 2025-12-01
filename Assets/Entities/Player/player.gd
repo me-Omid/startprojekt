@@ -56,6 +56,10 @@ func _physics_process(delta: float) -> void:
 			$death.play()
 			is_player_alive = true
 			double_jump = 1
+			if $ending.playing:
+				$ending.stop()
+				$start_music.play()
+				
 			
 			
 
