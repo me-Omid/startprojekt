@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=22 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_25xif"]
 [ext_resource type="Script" uid="uid://cwi07a1g7lllg" path="res://Assets/Scenes/Level/Level_1/level_1.gd" id="1_mcje3"]
@@ -474,6 +474,9 @@ point_count = 3
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mcje3"]
 size = Vector2(46.9572, 14.9889)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i5hbp"]
+size = Vector2(176, 96)
+
 [node name="Level1" type="Node2D"]
 script = ExtResource("1_mcje3")
 
@@ -497,12 +500,6 @@ position = Vector2(-345, 228)
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
 [node name="Hud" parent="Player/Camera2D" instance=ExtResource("4_x5k5t")]
-z_index = 1000
-offset_left = -149.0
-offset_top = -78.25
-offset_right = -149.0
-offset_bottom = -78.25
-scale = Vector2(0.125, 0.125)
 
 [node name="Spike" type="TileMapLayer" parent="."]
 process_physics_priority = 1
@@ -657,3 +654,12 @@ offset_bottom = -237.0
 tile_map_data = PackedByteArray("AAAeABMAAAAAAAAAAAAfABMAAAAAAAAAAAA6ABAAAAAAAAAAAAA8ABAAAAAAAAAAAABDABIAAAAAAAAAAABFABIAAAAAAAAAAABhAB8AAAAAAAAAAABiAB8AAAAAAAAAAABcABYAAAAAAAAAAABdABYAAAAAAAAAAAB/ABcAAAAAAAAAAACBABcAAAAAAAAAAABzABQAAAAAAAAAAAB1ABQAAAAAAAAAAAA=")
 tile_set = ExtResource("12_5eas5")
 script = ExtResource("13_i5hbp")
+
+[node name="LevelTeleporter" type="Area2D" parent="."]
+position = Vector2(2632, 464)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTeleporter"]
+position = Vector2(-88, -48)
+shape = SubResource("RectangleShape2D_i5hbp")
+
+[connection signal="body_entered" from="LevelTeleporter" to="." method="_on_level_teleporter_body_entered"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=17 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Script" uid="uid://d143tsyiwf7ic" path="res://Assets/Scenes/Level/Level_2/level_2.gd" id="1_5fb4i"]
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_amlbp"]
@@ -320,6 +320,9 @@ size = Vector2(46, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5fb4i"]
 size = Vector2(2570, 263)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8twns"]
+size = Vector2(176, 112)
+
 [node name="Level_2" type="Node2D"]
 script = ExtResource("1_5fb4i")
 
@@ -401,3 +404,12 @@ offset_left = 16.0
 offset_top = -237.0
 offset_right = 16.0
 offset_bottom = -237.0
+
+[node name="LevelTeleporter" type="Area2D" parent="."]
+position = Vector2(3344, 656)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTeleporter"]
+position = Vector2(-88, -56)
+shape = SubResource("RectangleShape2D_8twns")
+
+[connection signal="body_entered" from="LevelTeleporter" to="." method="_on_level_teleporter_body_entered"]

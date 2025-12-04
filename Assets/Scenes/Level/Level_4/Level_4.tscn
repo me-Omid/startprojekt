@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://csba0qpa4g35k"]
+[gd_scene load_steps=18 format=4 uid="uid://csba0qpa4g35k"]
 
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="1_c8s5r"]
 [ext_resource type="Script" uid="uid://vypvkik4hlvf" path="res://Assets/Scenes/Level/Level_4/level_4.gd" id="1_exlie"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b4wf741fwxwtg" path="res://Assets/Sprites/Background/Clouds 7/3.png" id="4_c8s5r"]
 [ext_resource type="Texture2D" uid="uid://b54by6ww37m7r" path="res://Assets/Sprites/Background/Clouds 6/4.png" id="5_strcb"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="6_5yo5g"]
+[ext_resource type="PackedScene" uid="uid://de5rh3a23350f" path="res://Assets/Entities/Player/HUD.tscn" id="8_vr7uo"]
 [ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/SFX/death.mp3" id="9_5yo5g"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="9_pfrka"]
 
@@ -320,6 +321,9 @@ size = Vector2(46, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vqmwp"]
 size = Vector2(3730, 339)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vr7uo"]
+size = Vector2(192, 112)
+
 [node name="Level_4" type="Node2D"]
 script = ExtResource("1_exlie")
 
@@ -372,6 +376,8 @@ position = Vector2(7, 72)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
+[node name="Hud" parent="Player/Camera2D" instance=ExtResource("8_vr7uo")]
+
 [node name="4" type="Sprite2D" parent="."]
 position = Vector2(3016.75, 693)
 scale = Vector2(3.69531, 3.12963)
@@ -408,3 +414,11 @@ offset_left = 16.0
 offset_top = -237.0
 offset_right = 16.0
 offset_bottom = -237.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(4416, 440)
+shape = SubResource("RectangleShape2D_vr7uo")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

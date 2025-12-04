@@ -1,10 +1,11 @@
 [gd_scene load_steps=17 format=4 uid="uid://bv3m3momqe25g"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_e3nmm"]
+[ext_resource type="Script" uid="uid://bwnuva13jslwj" path="res://Assets/Scenes/Level/Level_0/level_0.gd" id="1_g7j26"]
 [ext_resource type="Texture2D" uid="uid://dwvif7muxf7cw" path="res://Assets/Sprites/Background/Clouds 5/1.png" id="2_g7j26"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="3_fgqab"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="4_cohsb"]
-[ext_resource type="AudioStream" uid="uid://cuyran1ilqugh" path="res://Assets/SFX/death.mp3" id="6_3en3q"]
+[ext_resource type="PackedScene" uid="uid://de5rh3a23350f" path="res://Assets/Entities/Player/HUD.tscn" id="4_g7j26"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="6_e3nmm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vtv6k"]
@@ -746,23 +747,11 @@ cache/0/37/0/glyphs/45/size = Vector2(16, 26)
 cache/0/37/0/glyphs/45/uv_rect = Rect2(1, 29, 16, 26)
 cache/0/37/0/glyphs/45/texture_idx = 0
 
-[sub_resource type="GDScript" id="GDScript_mi3yu"]
-script/source = "extends Area2D
-# Auf der Hitbox (Area2D) Script
-func _ready():
-	connect(\"body_entered\", Callable(self, \"_on_body_entered\"))
-
-func _on_body_entered(body):
-	if body.name == \"Player\":  # oder body.is_in_group(\"Player\")
-		body.global_position = body.start_position  # zurücksetzen
-		body.double_jump = 1
-		get_tree().change_scene_to_file(\"res://Assets/Szenes/MENU/main_menu (1).tscn\")
-"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ovl8t"]
-size = Vector2(290, 637.25)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7j26"]
+size = Vector2(354, 650)
 
 [node name="Node2D" type="Node2D"]
+script = ExtResource("1_g7j26")
 
 [node name="Platform" type="TileMapLayer" parent="."]
 z_index = 1
@@ -776,10 +765,10 @@ z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1192.0
-offset_top = -336.0
-offset_right = 2667.0
-offset_bottom = 847.0
+offset_left = -1176.0
+offset_top = -327.99997
+offset_right = 2683.0
+offset_bottom = 855.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.21844, 0.897734)
@@ -789,6 +778,8 @@ texture = ExtResource("2_g7j26")
 position = Vector2(-312, 192)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="Hud" parent="Player/Camera2D" instance=ExtResource("4_g7j26")]
 
 [node name="Spike" type="TileMapLayer" parent="."]
 process_physics_priority = 1
@@ -820,18 +811,6 @@ theme_override_font_sizes/font_size = 37
 text = "USE SPACE + ARROW  [LEFT | RIGTH]  AT 
 THE SAME TIME TO JUMP AND RUN"
 
-[node name="hitbox" type="Area2D" parent="."]
-script = SubResource("GDScript_mi3yu")
-
-[node name="hitbox" type="CollisionShape2D" parent="hitbox"]
-position = Vector2(2316, 47.625)
-shape = SubResource("RectangleShape2D_ovl8t")
-
-[node name="death" type="AudioStreamPlayer2D" parent="hitbox"]
-position = Vector2(-56.5, -41)
-scale = Vector2(0.25, 0.25)
-stream = ExtResource("6_3en3q")
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("6_e3nmm")]
@@ -840,3 +819,12 @@ offset_left = 16.0
 offset_top = -237.0
 offset_right = 16.0
 offset_bottom = -237.0
+
+[node name="LevelTeleporter" type="Area2D" parent="."]
+position = Vector2(2464, 368)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTeleporter"]
+position = Vector2(-167, -315)
+shape = SubResource("RectangleShape2D_g7j26")
+
+[connection signal="body_entered" from="LevelTeleporter" to="." method="_on_level_teleporter_body_entered"]

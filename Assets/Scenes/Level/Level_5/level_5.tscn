@@ -487,12 +487,11 @@ position = Vector2(-352, 237)
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
 [node name="Hud" parent="Player/Camera2D" instance=ExtResource("4_xgvgv")]
-z_index = 1000
-offset_left = -147.0
-offset_top = -81.25
-offset_right = -147.0
-offset_bottom = -81.25
-scale = Vector2(0.125, 0.125)
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="02" type="Sprite2D" parent="."]
 position = Vector2(-356, 40)

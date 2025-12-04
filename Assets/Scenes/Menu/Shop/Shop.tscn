@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://bxkocjrpv20ld"]
+[gd_scene load_steps=2 format=3 uid="uid://bxkocjrpv20ld"]
 
 [ext_resource type="Script" uid="uid://bl0amj1lxt76j" path="res://Assets/Scenes/Menu/Shop/shop.gd" id="1_ekt84"]
-[ext_resource type="PackedScene" uid="uid://de5rh3a23350f" path="res://Assets/Entities/Player/HUD.tscn" id="2_g6xel"]
 
 [node name="Shop" type="Control"]
 layout_mode = 3
@@ -11,9 +10,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ekt84")
-
-[node name="Hud" parent="." groups=["HUD"] instance=ExtResource("2_g6xel")]
-layout_mode = 1
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
