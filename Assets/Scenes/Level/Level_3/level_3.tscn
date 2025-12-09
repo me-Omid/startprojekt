@@ -519,7 +519,7 @@ tile_set = SubResource("TileSet_210ts")
 collision_visibility_mode = 2
 
 [node name="1" type="Sprite2D" parent="."]
-position = Vector2(2184, 283)
+position = Vector2(2156, 265)
 scale = Vector2(8.61111, 4.77161)
 texture = ExtResource("3_wa6hw")
 
