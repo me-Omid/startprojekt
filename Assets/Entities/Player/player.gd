@@ -56,9 +56,14 @@ func _physics_process(delta: float) -> void:
 			$death.play()
 			is_player_alive = true
 			double_jump = 1
+			
 			if $ending.playing:
 				$ending.stop()
 				$start_music.play()
+				
+				
+			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
+
 				
 			
 			

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=18 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Script" uid="uid://d143tsyiwf7ic" path="res://Assets/Scenes/Level/Level_2/level_2.gd" id="1_5fb4i"]
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_amlbp"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://8sbyni0vyg2n" path="res://Assets/Sprites/Background/Clouds 3/1.png" id="5_7fmsb"]
 [ext_resource type="Texture2D" uid="uid://bs7qwpvgehfuh" path="res://Assets/Sprites/Pixel Adventure/Traps/Sand Mud Ice/Ice Particle.png" id="5_kocy3"]
 [ext_resource type="Texture2D" uid="uid://ddp2wu1b0j3m2" path="res://Assets/Sprites/Background/Clouds 3/3.png" id="6_7fmsb"]
+[ext_resource type="Script" uid="uid://b4cu0kd02rai" path="res://Assets/Scenes/Level/Level_2/platform.gd" id="8_8twns"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="9_8twns"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5fb4i"]
@@ -315,6 +316,9 @@ sources/0 = SubResource("TileSetAtlasSource_8twns")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y303a"]
 size = Vector2(46, 14)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkgw1"]
+size = Vector2(46, 17)
+
 [sub_resource type="GDScript" id="GDScript_8twns"]
 script/source = "extends Area2D
 # Auf der Hitbox (Area2D) Script
@@ -382,23 +386,29 @@ texture = ExtResource("6_7fmsb")
 
 [node name="platform" type="StaticBody2D" parent="."]
 position = Vector2(489, 392)
+script = ExtResource("8_8twns")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform"]
 shape = SubResource("RectangleShape2D_y303a")
 
 [node name="Sprite2D" type="Sprite2D" parent="platform"]
-position = Vector2(-1, 0)
 texture = ExtResource("1_amlbp")
 region_enabled = true
 region_rect = Rect2(272.894, 128.908, 46.1322, 14.18)
 
+[node name="Area2D" type="Area2D" parent="platform"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platform/Area2D"]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_jkgw1")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("9_8twns")]
-offset_left = 16.0
-offset_top = -237.0
-offset_right = 16.0
-offset_bottom = -237.0
+offset_left = 982.0
+offset_top = -202.0
+offset_right = 982.0
+offset_bottom = -202.0
 
 [node name="hitbox2" type="Area2D" parent="."]
 position = Vector2(778, 291)
@@ -413,3 +423,10 @@ shape = SubResource("RectangleShape2D_mh1h2")
 position = Vector2(1492, 894)
 scale = Vector2(8.77865, 2.21296)
 texture = ExtResource("6_7fmsb")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="child_entered_tree" from="platform" to="Player" method="_on_platform_child_entered_tree"]
+[connection signal="child_entered_tree" from="platform" to="platform" method="_on_child_entered_tree"]
+[connection signal="body_shape_entered" from="platform/Area2D" to="platform" method="_on_area_2d_body_shape_entered"]
+[connection signal="timeout" from="Timer" to="platform" method="_on_timer_timeout"]
