@@ -64,11 +64,6 @@ func _physics_process(delta: float) -> void:
 				
 			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
 
-				
-			
-			
-
-
 	# Richtung der Animation ändern (links/rechts)			
 	if direction != 0:	
 		player_animation.flip_h = direction < 0
