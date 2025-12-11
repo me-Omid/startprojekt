@@ -60,14 +60,10 @@ func _physics_process(delta: float) -> void:
 			if $ending.playing:
 				$ending.stop()
 				$start_music.play()
+				get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
 				
-				
-			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
-
-	# Richtung der Animation ändern (links/rechts)			
-	if direction != 0:	
+	if direction != 0:
 		player_animation.flip_h = direction < 0
-
 	# Animation setzen
 	if not is_on_floor():
 		player_animation.animation = "Jump"
