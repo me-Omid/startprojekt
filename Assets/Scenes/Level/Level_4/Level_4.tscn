@@ -332,9 +332,6 @@ func _on_body_entered(body):
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vr7uo"]
-size = Vector2(283.984, 1568.33)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vr7uo"]
 size = Vector2(192, 112)
 
 [node name="Level_4" type="Node2D"]
@@ -389,8 +386,6 @@ z_index = 2
 position = Vector2(36, 283)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-
-[node name="Hud" parent="Player/Camera2D" instance=ExtResource("8_vr7uo")]
 
 [node name="4" type="Sprite2D" parent="."]
 position = Vector2(3016.75, 693)

@@ -52,10 +52,12 @@ func _physics_process(delta: float) -> void:
 			else:
 				$ending.play()
 		if col.get_collider().name == "Spike" or col.get_collider().name =="icy_atmosphere" or col.get_collider().name =="lava":
-			global_position = Global.start_position
+			#global_position = Global.start_position
 			$death.play()
 			is_player_alive = true
 			double_jump = 1
+			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
+			
 			
 			if $ending.playing:
 				$ending.stop()
