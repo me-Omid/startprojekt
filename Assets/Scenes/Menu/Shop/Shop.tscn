@@ -1,6 +1,18 @@
-[gd_scene load_steps=2 format=3 uid="uid://bxkocjrpv20ld"]
+[gd_scene load_steps=3 format=3 uid="uid://bxkocjrpv20ld"]
 
 [ext_resource type="Script" uid="uid://bl0amj1lxt76j" path="res://Assets/Scenes/Menu/Shop/shop.gd" id="1_ekt84"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekt84"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0.8784314)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="Shop" type="Control"]
 layout_mode = 3
@@ -71,6 +83,33 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Exit"
 
+[node name="Panel" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 472.0
+offset_top = 308.0
+offset_right = 680.0
+offset_bottom = 428.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ekt84")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 170.0
+offset_bottom = 39.0
+text = "Nicht genug coins"
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 64.0
+offset_right = 128.0
+offset_bottom = 95.0
+text = "____"
+
 [connection signal="pressed" from="Btn_Buy_Jump" to="." method="_on_btn_buy_jump_pressed"]
 [connection signal="pressed" from="Btn_Buy_Life" to="." method="_on_btn_buy_life_pressed"]
 [connection signal="pressed" from="Btn_Exit" to="." method="_on_btn_exit_pressed"]
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
