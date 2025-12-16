@@ -1,5 +1,8 @@
 extends Control
 
+const JUMP_COST = 10
+const LIFE_COST = 20
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -11,11 +14,21 @@ func _process(delta: float) -> void:
 
 
 func _on_btn_buy_jump_pressed() -> void:
-	print("Bought Jump")
+	if Global.coins >= JUMP_COST:
+		Global.coins -= JUMP_COST
+		Global.double_jumps += 1
+	else:
+		%Panel.show()
 
 
 func _on_btn_buy_life_pressed() -> void:
-	pass # Replace with function body.
+	if Global.coins >= LIFE_COST:
+		Global.coins -= LIFE_COST
+		Global.lifes += 1
+	else:
+		%Panel.show()
+		
+
 
 
 func _on_btn_exit_pressed() -> void:
@@ -24,3 +37,7 @@ func _on_btn_exit_pressed() -> void:
 	else:
 		get_tree().change_scene_to_file("res://Assets/Scenes/Level/Level_{id}/level_{id}.tscn".format({"id": str(Global.next_level)}))
 	
+
+
+func _on_button_pressed() -> void:
+	%Panel.hide()

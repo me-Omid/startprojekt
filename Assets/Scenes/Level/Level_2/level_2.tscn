@@ -1,8 +1,9 @@
-[gd_scene load_steps=18 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=19 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Script" uid="uid://d143tsyiwf7ic" path="res://Assets/Scenes/Level/Level_2/level_2.gd" id="1_5fb4i"]
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_amlbp"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="3_8frib"]
+[ext_resource type="PackedScene" uid="uid://de5rh3a23350f" path="res://Assets/Entities/Player/HUD.tscn" id="3_mh1h2"]
 [ext_resource type="AudioStream" uid="uid://prfbr8cx7yti" path="res://Assets/Music/Kamil_Kazimierczak_Fast_Furious_5_Soundtrack_Marcelo_D2_Claudia.wav" id="5_3yta7"]
 [ext_resource type="Texture2D" uid="uid://8sbyni0vyg2n" path="res://Assets/Sprites/Background/Clouds 3/1.png" id="5_7fmsb"]
 [ext_resource type="Texture2D" uid="uid://bs7qwpvgehfuh" path="res://Assets/Sprites/Pixel Adventure/Traps/Sand Mud Ice/Ice Particle.png" id="5_kocy3"]
@@ -333,9 +334,6 @@ func _on_body_entered(body):
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mh1h2"]
 size = Vector2(227, 637.25)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8twns"]
-size = Vector2(176, 112)
-
 [node name="Level_2" type="Node2D"]
 script = ExtResource("1_5fb4i")
 
@@ -343,8 +341,8 @@ script = ExtResource("1_5fb4i")
 position = Vector2(226, 164)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-position = Vector2(-1, 1.5)
-scale = Vector2(6.5097, -1.6912)
+
+[node name="Hud" parent="Player/Camera2D" instance=ExtResource("3_mh1h2")]
 
 [node name="death2" type="AudioStreamPlayer2D" parent="Player"]
 position = Vector2(-54, -41)

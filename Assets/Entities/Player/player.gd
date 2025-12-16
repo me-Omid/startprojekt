@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if (get_node("Camera2D/Hud")):
-		get_node("Camera2D/Hud/Lifes").text = "LIFE: " + str(Global.lifes)
+		get_node("Camera2D/Hud/Lifes").text = "LIFES: " + str(Global.lifes)
 		get_node("Camera2D/Hud/Jumps").text = "DOUBLE JUMP: " + str(Global.double_jumps) + "+" + str(double_jump)
 		get_node("Camera2D/Hud/Coins").text = "COINS: " + str(Global.coins)
 	
@@ -52,12 +52,18 @@ func _physics_process(delta: float) -> void:
 			else:
 				$ending.play()
 		if col.get_collider().name == "Spike" or col.get_collider().name =="icy_atmosphere" or col.get_collider().name =="lava":
-			#global_position = Global.start_position
 			$death.play()
 			is_player_alive = true
 			double_jump = 1
-			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
-			
+			if Global.lifes > 0:
+				global_position = start_position
+				Global.lifes -= 1
+				break
+			else:
+				Global.coins = 0
+				Global.double_jumps = 0
+				Global.lifes = 20
+				get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
 			
 			if $ending.playing:
 				$ending.stop()
