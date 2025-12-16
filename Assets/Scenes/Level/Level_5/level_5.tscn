@@ -653,17 +653,17 @@ anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="02" type="Sprite2D" parent="."]
-position = Vector2(-356, 40)
+[node name="Level" type="Sprite2D" parent="."]
+position = Vector2(-364, 40)
 scale = Vector2(3.52037, 3.77303)
 texture = ExtResource("4_8ejnh")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 z_index = -3
-offset_left = -712.0
-offset_top = -332.0
-offset_right = 4251.0
-offset_bottom = 782.0
+offset_left = -717.0
+offset_top = -331.0
+offset_right = 4246.0
+offset_bottom = 783.0
 texture = ExtResource("5_m2fe3")
 
 [node name="TextureRect2" type="TextureRect" parent="."]
