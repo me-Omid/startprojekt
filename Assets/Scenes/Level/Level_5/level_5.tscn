@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://cqnobvq45iqob"]
+[gd_scene load_steps=22 format=4 uid="uid://cqnobvq45iqob"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_hvw6y"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="2_xgvgv"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b4wf741fwxwtg" path="res://Assets/Sprites/Background/Clouds 7/3.png" id="6_roap8"]
 [ext_resource type="Texture2D" uid="uid://dfm6lfs8krbec" path="res://Assets/Sprites/Nissan.png" id="8_jdrkg"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="9_bipjt"]
+[ext_resource type="Script" uid="uid://cp78iv5q2bjio" path="res://Assets/Scenes/Level/Level_5/areacar.gd" id="9_roap8"]
 [ext_resource type="TileSet" uid="uid://bxa5iwvtk2fm8" path="res://Assets/Entities/Coin/Coin_Tileset.tres" id="11_8ejnh"]
 [ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Entities/Coin/Coin_Tileset.gd" id="12_m2fe3"]
 [ext_resource type="PackedScene" uid="uid://cwenrlba6gcy1" path="res://Assets/Scenes/Char/char_2.tscn" id="13_m2fe3"]
@@ -617,7 +618,7 @@ physics_layer_0/collision_layer = 1
 sources/5 = SubResource("TileSetAtlasSource_roap8")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cajap"]
-size = Vector2(88.04785, 149.59799)
+size = Vector2(88.04785, 70.39883)
 
 [node name="Game" type="Node2D"]
 
@@ -690,9 +691,10 @@ polygon = PackedVector2Array(24.19629, -0.6705322, -16, 0, -112, 38.2166, -144, 
 position_smoothing_enabled = true
 
 [node name="Area2D" type="Area2D" parent="car"]
+script = ExtResource("9_roap8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="car/Area2D"]
-position = Vector2(-30.023926, 6.411499)
+position = Vector2(-29.169922, 61.347534)
 scale = Vector2(1.0000004, 1)
 shape = SubResource("RectangleShape2D_cajap")
 
@@ -730,4 +732,17 @@ theme_override_fonts/font = ExtResource("14_roap8")
 theme_override_font_sizes/font_size = 38
 text = "ENDING"
 
+[node name="nofuel" type="Label" parent="."]
+visible = false
+offset_left = 3028.0
+offset_top = 243.0
+offset_right = 3164.0
+offset_bottom = 283.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_roap8")
+theme_override_font_sizes/font_size = 35
+text = "NO FUEL"
+
 [connection signal="body_entered" from="car" to="car" method="_on_body_entered"]
+[connection signal="body_exited" from="car/Area2D" to="car/Area2D" method="_on_body_exited"]
+[connection signal="body_shape_entered" from="car/Area2D" to="car/Area2D" method="_on_body_shape_entered"]
