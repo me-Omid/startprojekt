@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=20 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Script" uid="uid://d143tsyiwf7ic" path="res://Assets/Scenes/Level/Level_2/level_2.gd" id="1_5fb4i"]
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_amlbp"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ddp2wu1b0j3m2" path="res://Assets/Sprites/Background/Clouds 3/3.png" id="6_7fmsb"]
 [ext_resource type="Script" uid="uid://b4cu0kd02rai" path="res://Assets/Scenes/Level/Level_2/platform.gd" id="8_8twns"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="9_8twns"]
+[ext_resource type="Texture2D" uid="uid://b4bkg6xwvgctu" path="res://Assets/Sprites/Pixel Adventure/Menu/Levels/02.png" id="11_jkgw1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5fb4i"]
 texture = ExtResource("1_amlbp")
@@ -338,7 +339,7 @@ size = Vector2(227, 637.25)
 script = ExtResource("1_5fb4i")
 
 [node name="Player" parent="." instance=ExtResource("3_8frib")]
-position = Vector2(2979, 365)
+position = Vector2(2, 303)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
@@ -427,6 +428,11 @@ scale = Vector2(8.77865, 2.21296)
 texture = ExtResource("6_7fmsb")
 
 [node name="Timer" type="Timer" parent="."]
+
+[node name="Level" type="Sprite2D" parent="."]
+position = Vector2(1, 251.00002)
+scale = Vector2(1.96582, 2.21063)
+texture = ExtResource("11_jkgw1")
 
 [connection signal="child_entered_tree" from="platform" to="Player" method="_on_platform_child_entered_tree"]
 [connection signal="child_entered_tree" from="platform" to="platform" method="_on_child_entered_tree"]

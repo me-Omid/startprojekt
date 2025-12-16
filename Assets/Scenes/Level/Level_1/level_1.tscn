@@ -552,8 +552,8 @@ rotation = -6.28615
 scale = Vector2(3.85819, -1.42271)
 texture = ExtResource("5_jesk4")
 
-[node name="01" type="Sprite2D" parent="."]
-position = Vector2(-338, 158)
+[node name="Level" type="Sprite2D" parent="."]
+position = Vector2(-345, 157)
 scale = Vector2(1.96582, 2.21063)
 texture = ExtResource("6_3aw3h")
 

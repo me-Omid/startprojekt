@@ -24,7 +24,7 @@ func _on_btn_level_pressed() -> void:
 
 
 func _on_btn_team_pressed() -> void:
-	get_tree().change_scene_to_file("")
+	get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Dev_Team/Dev_Team.tscn")
 
 
 func _on_btn_exit_pressed() -> void:
