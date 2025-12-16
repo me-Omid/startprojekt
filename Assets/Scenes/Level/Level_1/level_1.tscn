@@ -453,7 +453,7 @@ texture = ExtResource("1_25xif")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_u0vmo")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kbbq"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i5hbp"]
 texture = ExtResource("3_3kbbq")
 0:0/0 = 0
 0:0/0/z_index = 1
@@ -461,7 +461,7 @@ texture = ExtResource("3_3kbbq")
 
 [sub_resource type="TileSet" id="TileSet_fkplb"]
 physics_layer_0/collision_layer = 1
-sources/10 = SubResource("TileSetAtlasSource_3kbbq")
+sources/10 = SubResource("TileSetAtlasSource_i5hbp")
 
 [sub_resource type="Curve2D" id="Curve2D_mcje3"]
 _data = {
