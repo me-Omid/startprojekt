@@ -821,7 +821,7 @@ offset_right = 16.0
 offset_bottom = -237.0
 
 [node name="LevelTeleporter" type="Area2D" parent="."]
-position = Vector2(2464, 368)
+position = Vector2(2464, 362)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTeleporter"]
 position = Vector2(-167, -315)
