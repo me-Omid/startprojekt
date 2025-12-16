@@ -1,6 +1,7 @@
-[gd_scene load_steps=13 format=4 uid="uid://c5meu5kio5vab"]
+[gd_scene load_steps=14 format=4 uid="uid://c5meu5kio5vab"]
 
 [ext_resource type="Texture2D" uid="uid://b54yqhdokctgf" path="res://Assets/Scenes/Menu/Dev_Team/WhatsApp Image 2025-10-16 at 08.59.43.jpeg" id="1_x7eik"]
+[ext_resource type="Texture2D" uid="uid://6koao8p3crbc" path="res://Assets/Sprites/Pixel Adventure/Menu/Buttons/Back.png" id="2_bvrmp"]
 
 [sub_resource type="GDScript" id="GDScript_bvrmp"]
 script/source = "extends Control
@@ -16,24 +17,9 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _on_btn_tutorial_pressed() -> void:
-	get_tree().change_scene_to_file(\"res://Assets/Scenes/Level/Level_0/Level_0.tscn\")
 
-
-func _on_btn_start_pressed() -> void:
-	get_tree().change_scene_to_file(\"res://Assets/Scenes/Level/Level_1/level_1.tscn\")
-
-
-func _on_btn_level_pressed() -> void:
-	get_tree().change_scene_to_file(\"res://Assets/Scenes/Menu/Main_Menu/level_select.tscn\")
-
-
-func _on_btn_team_pressed() -> void:
-	get_tree().change_scene_to_file(\"\")
-
-
-func _on_btn_exit_pressed() -> void:
-	get_tree().quit()
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://Assets/Scenes/Menu/Main_Menu/main_menu.tscn\")
 "
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4g0sk"]
@@ -819,7 +805,7 @@ cache/0/50/15/glyphs/237/size = Vector2(33, 43)
 cache/0/50/15/glyphs/237/uv_rect = Rect2(107, 91, 33, 43)
 cache/0/50/15/glyphs/237/texture_idx = 0
 
-[node name="MainMenu" type="Control"]
+[node name="Dev_Team" type="Control"]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -931,3 +917,18 @@ Leveldesign and Animation
 Menü
 Menü"
 vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 239.0
+offset_right = 600.0
+offset_bottom = 326.0
+scale = Vector2(0.68873644, 0.8299043)
+
+[node name="Sprite2D" type="Sprite2D" parent="Button"]
+position = Vector2(61, 44)
+scale = Vector2(11.228325, 7.947344)
+texture = ExtResource("2_bvrmp")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
