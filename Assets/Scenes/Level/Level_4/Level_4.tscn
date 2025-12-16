@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://csba0qpa4g35k"]
+[gd_scene load_steps=18 format=4 uid="uid://csba0qpa4g35k"]
 
 [ext_resource type="Script" uid="uid://vypvkik4hlvf" path="res://Assets/Scenes/Level/Level_4/level_4.gd" id="1_exlie"]
 [ext_resource type="Texture2D" uid="uid://bon8o3o8njwi0" path="res://Assets/Sprites/Pixel Adventure/Traps/Sand Mud Ice/lava.png" id="2_jwfaq"]
@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b4wf741fwxwtg" path="res://Assets/Sprites/Background/Clouds 7/3.png" id="4_c8s5r"]
 [ext_resource type="Texture2D" uid="uid://b54by6ww37m7r" path="res://Assets/Sprites/Background/Clouds 6/4.png" id="5_strcb"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="6_5yo5g"]
-[ext_resource type="Script" uid="uid://cyx7vm4q7swjv" path="res://Assets/Scenes/Level/Level_4/platform.gd" id="8_vr7uo"]
+[ext_resource type="PackedScene" uid="uid://de5rh3a23350f" path="res://Assets/Entities/Player/HUD.tscn" id="8_emf18"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="9_pfrka"]
 [ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="9_vr7uo"]
 [ext_resource type="Texture2D" uid="uid://bbspgxhlji8l5" path="res://Assets/Sprites/Pixel Adventure/Menu/Levels/04.png" id="11_emf18"]
@@ -315,12 +315,6 @@ texture = ExtResource("2_strcb")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_02d1e")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvbqn"]
-size = Vector2(46, 14)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pfrka"]
-size = Vector2(47, 17)
-
 [sub_resource type="GDScript" id="GDScript_pfrka"]
 script/source = "extends Area2D
 # Auf der Hitbox (Area2D) Script
@@ -388,29 +382,12 @@ position = Vector2(28, 304)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
+[node name="Hud" parent="Player/Camera2D" instance=ExtResource("8_emf18")]
+
 [node name="4" type="Sprite2D" parent="."]
 position = Vector2(3016.75, 693)
 scale = Vector2(3.69531, 3.12963)
 texture = ExtResource("5_strcb")
-
-[node name="platform" type="StaticBody2D" parent="."]
-position = Vector2(489, 392)
-script = ExtResource("8_vr7uo")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="platform"]
-shape = SubResource("RectangleShape2D_vvbqn")
-
-[node name="Sprite2D" type="Sprite2D" parent="platform"]
-position = Vector2(-1, 0)
-texture = ExtResource("2_strcb")
-region_enabled = true
-region_rect = Rect2(272.894, 128.908, 46.1322, 14.18)
-
-[node name="Area2D" type="Area2D" parent="platform"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="platform/Area2D"]
-position = Vector2(-0.5, -1.5)
-shape = SubResource("RectangleShape2D_pfrka")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -446,5 +423,4 @@ position = Vector2(27.999998, 256)
 scale = Vector2(1.96582, 2.21063)
 texture = ExtResource("11_emf18")
 
-[connection signal="body_entered" from="platform/Area2D" to="platform" method="_on_area_2d_body_entered"]
-[connection signal="child_entered_tree" from="platform/Area2D/CollisionShape2D" to="platform" method="_on_collision_shape_2d_child_entered_tree"]
+[connection signal="died" from="Player" to="." method="_on_player_died"]
