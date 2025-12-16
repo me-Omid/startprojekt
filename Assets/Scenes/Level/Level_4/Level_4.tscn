@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://csba0qpa4g35k"]
+[gd_scene load_steps=20 format=4 uid="uid://csba0qpa4g35k"]
 
 [ext_resource type="Script" uid="uid://vypvkik4hlvf" path="res://Assets/Scenes/Level/Level_4/level_4.gd" id="1_exlie"]
 [ext_resource type="Texture2D" uid="uid://bon8o3o8njwi0" path="res://Assets/Sprites/Pixel Adventure/Traps/Sand Mud Ice/lava.png" id="2_jwfaq"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cyx7vm4q7swjv" path="res://Assets/Scenes/Level/Level_4/platform.gd" id="8_vr7uo"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="9_pfrka"]
 [ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="9_vr7uo"]
+[ext_resource type="Texture2D" uid="uid://bbspgxhlji8l5" path="res://Assets/Sprites/Pixel Adventure/Menu/Levels/04.png" id="11_emf18"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfrka"]
 texture = ExtResource("2_jwfaq")
@@ -383,7 +384,7 @@ texture = ExtResource("5_strcb")
 
 [node name="Player" parent="." instance=ExtResource("6_5yo5g")]
 z_index = 2
-position = Vector2(40, 262)
+position = Vector2(28, 304)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
@@ -439,6 +440,11 @@ theme_override_fonts/font = ExtResource("9_vr7uo")
 theme_override_font_sizes/font_size = 35
 text = "BEWARE THE LAVA BALLS THAT 
 ROAM THE CLOUDED HEIGHTS!"
+
+[node name="Level" type="Sprite2D" parent="."]
+position = Vector2(27.999998, 256)
+scale = Vector2(1.96582, 2.21063)
+texture = ExtResource("11_emf18")
 
 [connection signal="body_entered" from="platform/Area2D" to="platform" method="_on_area_2d_body_entered"]
 [connection signal="child_entered_tree" from="platform/Area2D/CollisionShape2D" to="platform" method="_on_collision_shape_2d_child_entered_tree"]
