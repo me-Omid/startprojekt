@@ -9,6 +9,8 @@ var is_player_alive = true
 
 var start_position: Vector2
 
+signal died
+
 func _ready() -> void:
 	start_position = global_position
 	Global.start_position = global_position
@@ -56,8 +58,8 @@ func _physics_process(delta: float) -> void:
 			is_player_alive = true
 			double_jump = 1
 			if Global.lifes > 0:
-				#global_position = start_position
-				get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
+				died.emit()
+				global_position = start_position
 				Global.lifes -= 1
 				break
 			else:
