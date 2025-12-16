@@ -383,7 +383,7 @@ texture = ExtResource("5_strcb")
 
 [node name="Player" parent="." instance=ExtResource("6_5yo5g")]
 z_index = 2
-position = Vector2(36, 283)
+position = Vector2(40, 262)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 

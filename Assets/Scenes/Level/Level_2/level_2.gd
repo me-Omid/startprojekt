@@ -1,6 +1,6 @@
 extends Node2D  # Script auf Level_2
 
-var platform_count: int = 16
+var platform_count: int = 15
 var horizontal_spacing: float = 170
 var vertical_spacing: float = 80
 var min_y: float = 400   

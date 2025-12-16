@@ -338,7 +338,7 @@ size = Vector2(227, 637.25)
 script = ExtResource("1_5fb4i")
 
 [node name="Player" parent="." instance=ExtResource("3_8frib")]
-position = Vector2(226, 164)
+position = Vector2(2979, 365)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 
