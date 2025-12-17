@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://cqnobvq45iqob"]
+[gd_scene load_steps=23 format=4 uid="uid://cqnobvq45iqob"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_hvw6y"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="2_xgvgv"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Entities/Coin/Coin_Tileset.gd" id="12_m2fe3"]
 [ext_resource type="PackedScene" uid="uid://cwenrlba6gcy1" path="res://Assets/Scenes/Char/char_2.tscn" id="13_m2fe3"]
 [ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="14_roap8"]
+[ext_resource type="AudioStream" uid="uid://bhvt4qcumepy3" path="res://Assets/Music/bandolero.wav" id="15_1khp0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rr8rw"]
 texture = ExtResource("1_hvw6y")
@@ -641,7 +642,7 @@ tile_set = SubResource("TileSet_rr8rw")
 use_kinematic_bodies = true
 
 [node name="Player" parent="." groups=["HUD"] instance=ExtResource("3_tokdd")]
-position = Vector2(3409, 282)
+position = Vector2(2201, 65)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, -3.8147e-06)
@@ -716,12 +717,12 @@ position = Vector2(4008, 276)
 scale = Vector2(-0.433738, 0.392807)
 
 [node name="Label" type="Label" parent="."]
-offset_left = 2752.0
-offset_top = 207.0
-offset_right = 3780.0
-offset_bottom = 230.0
+offset_left = 2817.0
+offset_top = 200.0
+offset_right = 3853.0
+offset_bottom = 223.0
 theme_override_fonts/font = ExtResource("14_roap8")
-text = "Leader: Matthias                                      Level-Designer: Omid, Devick                                     Menu: Prashant, Zhina                                       Powerups: Luis"
+text = "Devick                           Luis                                Matthias                           Omid                           Prashant                                   Zhina"
 
 [node name="Label2" type="Label" parent="."]
 offset_left = 3946.0
@@ -742,6 +743,31 @@ theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_roap8")
 theme_override_font_sizes/font_size = 35
 text = "NO FUEL"
+
+[node name="Bandolero" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(3095, 368.49994)
+scale = Vector2(0.4456561, 0.4971667)
+stream = ExtResource("15_1khp0")
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 3114.0
+offset_top = 137.0
+offset_right = 3367.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(0.013778871, 0, 0.29416192, 1)
+theme_override_fonts/font = ExtResource("14_roap8")
+theme_override_font_sizes/font_size = 27
+text = "DEVELOPMENT TEAM"
+
+[node name="Label4" type="Label" parent="."]
+visibility_layer = 2
+offset_left = 2254.0
+offset_top = 251.0
+offset_right = 2648.0
+offset_bottom = 274.0
+theme_override_fonts/font = ExtResource("14_roap8")
+theme_override_font_sizes/font_size = 19
+text = "The adventure ends here… Thank you for playing!"
 
 [connection signal="body_entered" from="car" to="car" method="_on_body_entered"]
 [connection signal="body_exited" from="car/Area2D" to="car/Area2D" method="_on_body_exited"]
