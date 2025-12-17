@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://cqnobvq45iqob"]
+[gd_scene load_steps=25 format=4 uid="uid://cqnobvq45iqob"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_hvw6y"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="2_xgvgv"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cwenrlba6gcy1" path="res://Assets/Scenes/Char/char_2.tscn" id="13_m2fe3"]
 [ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="14_roap8"]
 [ext_resource type="AudioStream" uid="uid://bhvt4qcumepy3" path="res://Assets/Music/bandolero.wav" id="15_1khp0"]
+[ext_resource type="Script" uid="uid://d1nins08euoer" path="res://Assets/Scenes/Level/Level_5/frz.gd" id="16_jdrkg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rr8rw"]
 texture = ExtResource("1_hvw6y")
@@ -621,6 +622,9 @@ sources/5 = SubResource("TileSetAtlasSource_roap8")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cajap"]
 size = Vector2(88.04785, 70.39883)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bipjt"]
+size = Vector2(142.25, 372.5)
+
 [node name="Game" type="Node2D"]
 
 [node name="Platform" type="TileMapLayer" parent="."]
@@ -642,7 +646,7 @@ tile_set = SubResource("TileSet_rr8rw")
 use_kinematic_bodies = true
 
 [node name="Player" parent="." groups=["HUD"] instance=ExtResource("3_tokdd")]
-position = Vector2(2201, 65)
+position = Vector2(3589, 270)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, -3.8147e-06)
@@ -760,7 +764,6 @@ theme_override_font_sizes/font_size = 27
 text = "DEVELOPMENT TEAM"
 
 [node name="Label4" type="Label" parent="."]
-visibility_layer = 2
 offset_left = 2254.0
 offset_top = 251.0
 offset_right = 2648.0
@@ -769,6 +772,15 @@ theme_override_fonts/font = ExtResource("14_roap8")
 theme_override_font_sizes/font_size = 19
 text = "The adventure ends here… Thank you for playing!"
 
+[node name="frz" type="Area2D" parent="."]
+position = Vector2(3800, 259)
+script = ExtResource("16_jdrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="frz"]
+position = Vector2(61.125, -51.75)
+shape = SubResource("RectangleShape2D_bipjt")
+
 [connection signal="body_entered" from="car" to="car" method="_on_body_entered"]
 [connection signal="body_exited" from="car/Area2D" to="car/Area2D" method="_on_body_exited"]
 [connection signal="body_shape_entered" from="car/Area2D" to="car/Area2D" method="_on_body_shape_entered"]
+[connection signal="body_entered" from="frz" to="Player" method="_on_frz_body_entered"]

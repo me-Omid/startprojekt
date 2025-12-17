@@ -4,6 +4,13 @@ const SPEED = 200.0
 const JUMP_VELOCITY = -430.0
 var double_jump = 1
 var is_player_alive = true
+var hat_player_den_spiel_noch_nicht_bis_zum_ende_gespielt = true
+
+# ending var
+var jump_timer = 0.0
+var on_floor_last_frame = true
+const GRAVITY = 0
+const JUMP_INTERVAL = 1.2
 
 @onready var player_animation: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -27,23 +34,54 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Springen
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor() == false and double_jump > 0:
-		velocity.y = JUMP_VELOCITY
-		double_jump = 0
-
-	# Bewegung links/rechts
+	
 	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
+	if hat_player_den_spiel_noch_nicht_bis_zum_ende_gespielt:
+		# Springen
+		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
+		# Double Jump
+		if Input.is_action_just_pressed("ui_accept") and is_on_floor() == false and double_jump > 0:
+			velocity.y = JUMP_VELOCITY
+			double_jump = 0
+
+		# Bewegung links/rechts
+		if direction:
+			velocity.x = direction * SPEED
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+
+		# Bewegung + Kollision
+		move_and_slide()
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		jump_timer += delta
 
-	# Bewegung + Kollision
-	move_and_slide()
+		# Gravitation
+		if not is_on_floor():
+			velocity.y += GRAVITY * delta
 
+		# Automatischer Sprung
+		if is_on_floor() and jump_timer >= JUMP_INTERVAL:
+			velocity.y = JUMP_VELOCITY
+			if player_animation.animation != "Jumping":
+				player_animation.play("Jumping")
+			jump_timer = 0.0
+
+		# Horizontal stehen bleiben
+		velocity.x = 0
+
+		# Bewegung ausführen
+		move_and_slide()
+
+		# Animation beim Landen NACH move_and_slide prüfen
+		if is_on_floor() and not on_floor_last_frame:
+			player_animation.play("Standing")
+
+		# Bodenstatus merken für nächstes Frame
+		on_floor_last_frame = is_on_floor()
+	
+	
 	# Kollisionen prüfen
 	for i in range(get_slide_collision_count()):
 		var col = get_slide_collision(i)
@@ -81,4 +119,10 @@ func _physics_process(delta: float) -> void:
 	elif velocity.x != 0:
 		player_animation.animation = "Running"
 	else:
+		player_animation.animation = "Standing"
+
+
+func _on_frz_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		hat_player_den_spiel_noch_nicht_bis_zum_ende_gespielt = false
 		player_animation.animation = "Standing"
