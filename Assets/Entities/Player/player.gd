@@ -36,6 +36,7 @@ func _physics_process(delta: float) -> void:
 
 	
 	var direction := Input.get_axis("ui_left", "ui_right")
+	
 	if hat_player_den_spiel_noch_nicht_bis_zum_ende_gespielt:
 		# Springen
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
@@ -44,9 +45,11 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor() == false and double_jump > 0:
 			velocity.y = JUMP_VELOCITY
 			double_jump = 0
+			$DoubleJump.play()
 		elif Input.is_action_just_pressed("ui_accept") and is_on_floor() == false and Global.double_jumps > 0:
 			velocity.y = JUMP_VELOCITY
 			Global.double_jumps -= 1
+			$DoubleJump.play()
 
 		# Bewegung links/rechts
 		if direction:
@@ -94,7 +97,7 @@ func _physics_process(delta: float) -> void:
 				print("Ending-Sound läuft gerade")
 			else:
 				$ending.play()
-		if col.get_collider().name == "Spike" or col.get_collider().name =="icy_atmosphere" or col.get_collider().name =="lava":
+		if col.get_collider().name == "Spike" or col.get_collider().name == "icy_atmosphere" or col.get_collider().name =="lava":
 			$death.play()
 			is_player_alive = true
 			double_jump = 1
@@ -107,12 +110,12 @@ func _physics_process(delta: float) -> void:
 				Global.coins = 0
 				Global.double_jumps = 0
 				Global.lifes = 20
-				get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
+				get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/main_menu.tscn")
 			
 			if $ending.playing:
 				$ending.stop()
 				$start_music.play()
-				get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/level_select.tscn")
+				get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Main_Menu/main_menu.tscn")
 				
 	if direction != 0:
 		player_animation.flip_h = direction < 0
