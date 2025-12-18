@@ -33,10 +33,12 @@ func _physics_process(delta: float) -> void:
 	# Gravitation
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
 	
 	var direction := Input.get_axis("ui_left", "ui_right")
 	
+	if direction and not $Walking.playing:
+		$Walking.play()
+
 	if hat_player_den_spiel_noch_nicht_bis_zum_ende_gespielt:
 		# Springen
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
