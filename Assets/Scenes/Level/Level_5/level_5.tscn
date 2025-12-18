@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Entities/Coin/Coin_Tileset.gd" id="12_m2fe3"]
 [ext_resource type="PackedScene" uid="uid://cwenrlba6gcy1" path="res://Assets/Scenes/Char/char_2.tscn" id="13_m2fe3"]
 [ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="14_roap8"]
-[ext_resource type="AudioStream" uid="uid://bhvt4qcumepy3" path="res://Assets/Music/bandolero.wav" id="15_1khp0"]
+[ext_resource type="AudioStream" uid="uid://bcjuqhkfhrjr4" path="res://Assets/Music/Bandolero.ogg" id="15_jdrkg"]
 [ext_resource type="Script" uid="uid://d1nins08euoer" path="res://Assets/Scenes/Level/Level_5/frz.gd" id="16_jdrkg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rr8rw"]
@@ -751,7 +751,7 @@ text = "NO FUEL"
 [node name="Bandolero" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(3095, 368.49994)
 scale = Vector2(0.4456561, 0.4971667)
-stream = ExtResource("15_1khp0")
+stream = ExtResource("15_jdrkg")
 
 [node name="Label3" type="Label" parent="."]
 offset_left = 3114.0

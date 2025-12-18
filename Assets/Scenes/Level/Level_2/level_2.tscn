@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_amlbp"]
 [ext_resource type="PackedScene" uid="uid://fkod1gu718tt" path="res://Assets/Entities/Player/player.tscn" id="3_8frib"]
 [ext_resource type="PackedScene" uid="uid://de5rh3a23350f" path="res://Assets/Entities/Player/HUD.tscn" id="3_mh1h2"]
-[ext_resource type="AudioStream" uid="uid://prfbr8cx7yti" path="res://Assets/Music/Kamil_Kazimierczak_Fast_Furious_5_Soundtrack_Marcelo_D2_Claudia.wav" id="5_3yta7"]
+[ext_resource type="AudioStream" uid="uid://c3j5jitx7vacg" path="res://Assets/Music/Kamil_Kazimierczak_Fast_Furious_5_Soundtrack_Marcelo_D2_Claudia.ogg" id="5_3yta7"]
 [ext_resource type="Texture2D" uid="uid://8sbyni0vyg2n" path="res://Assets/Sprites/Background/Clouds 3/1.png" id="5_7fmsb"]
 [ext_resource type="Texture2D" uid="uid://bs7qwpvgehfuh" path="res://Assets/Sprites/Pixel Adventure/Traps/Sand Mud Ice/Ice Particle.png" id="5_kocy3"]
 [ext_resource type="Texture2D" uid="uid://ddp2wu1b0j3m2" path="res://Assets/Sprites/Background/Clouds 3/3.png" id="6_7fmsb"]
