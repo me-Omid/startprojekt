@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://csba0qpa4g35k"]
+[gd_scene load_steps=17 format=4 uid="uid://csba0qpa4g35k"]
 
 [ext_resource type="Script" uid="uid://vypvkik4hlvf" path="res://Assets/Scenes/Level/Level_4/level_4.gd" id="1_exlie"]
 [ext_resource type="Texture2D" uid="uid://bon8o3o8njwi0" path="res://Assets/Sprites/Pixel Adventure/Traps/Sand Mud Ice/lava.png" id="2_jwfaq"]
@@ -315,17 +315,6 @@ texture = ExtResource("2_strcb")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_02d1e")
 
-[sub_resource type="GDScript" id="GDScript_pfrka"]
-script/source = "extends Area2D
-# Auf der Hitbox (Area2D) Script
-func _ready():
-	connect(\"body_entered\", Callable(self, \"_on_body_entered\"))
-
-func _on_body_entered(body):
-	if body.name == \"Player\":  # oder body.is_in_group(\"Player\")
-		get_tree().change_scene_to_file(\"res://Assets/Scenes/Menu/Main_Menu/level_select.tscn\")
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vr7uo"]
 size = Vector2(236.06152, 1061.9536)
 
@@ -401,7 +390,6 @@ offset_bottom = -237.0
 [node name="hitbox2" type="Area2D" parent="."]
 position = Vector2(1887, 300)
 scale = Vector2(1.0388, 0.629971)
-script = SubResource("GDScript_pfrka")
 
 [node name="hitbox" type="CollisionShape2D" parent="hitbox2"]
 position = Vector2(2407.961, -224.61346)
@@ -425,3 +413,4 @@ scale = Vector2(1.96582, 2.21063)
 texture = ExtResource("11_emf18")
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
+[connection signal="body_entered" from="hitbox2" to="." method="_on_hitbox_2_body_entered"]

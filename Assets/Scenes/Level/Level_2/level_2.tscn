@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=16 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Script" uid="uid://d143tsyiwf7ic" path="res://Assets/Scenes/Level/Level_2/level_2.gd" id="1_5fb4i"]
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_amlbp"]
@@ -314,19 +314,8 @@ texture = ExtResource("5_kocy3")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_8twns")
 
-[sub_resource type="GDScript" id="GDScript_8twns"]
-script/source = "extends Area2D
-# Auf der Hitbox (Area2D) Script
-func _ready():
-	connect(\"body_entered\", Callable(self, \"_on_body_entered\"))
-
-func _on_body_entered(body):
-	if body.name == \"Player\":  # oder body.is_in_group(\"Player\")
-		get_tree().change_scene_to_file(\"res://Assets/Scenes/Menu/Shop/Shop.tscn\")
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mh1h2"]
-size = Vector2(227, 637.25)
+size = Vector2(213, 173)
 
 [node name="Level_2" type="Node2D"]
 script = ExtResource("1_5fb4i")
@@ -388,15 +377,6 @@ offset_top = -175.0
 offset_right = 4.0
 offset_bottom = -175.0
 
-[node name="hitbox2" type="Area2D" parent="."]
-position = Vector2(778, 291)
-scale = Vector2(1.04148, 2.14688)
-script = SubResource("GDScript_8twns")
-
-[node name="teleport" type="CollisionShape2D" parent="hitbox2"]
-position = Vector2(2347.5, 47.625)
-shape = SubResource("RectangleShape2D_mh1h2")
-
 [node name="8" type="Sprite2D" parent="."]
 position = Vector2(1492, 894)
 scale = Vector2(8.77865, 2.21296)
@@ -406,4 +386,12 @@ texture = ExtResource("6_7fmsb")
 
 [node name="Platform2" parent="." instance=ExtResource("10_mh1h2")]
 
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(3344, 544)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-101.5, -73.5)
+shape = SubResource("RectangleShape2D_mh1h2")
+
 [connection signal="died" from="Player" to="." method="_on_player_died"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

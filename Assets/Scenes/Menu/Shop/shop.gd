@@ -10,7 +10,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	%Label_Coins.text = "Coins: " + str(Global.coins)
+	%Label_Jumps.text = "x" + str(Global.double_jumps)
+	%Label_Lifes.text = "x" + str(Global.lifes)
 
 
 func _on_btn_buy_jump_pressed() -> void:
@@ -27,17 +29,9 @@ func _on_btn_buy_life_pressed() -> void:
 		Global.lifes += 1
 	else:
 		%Panel.show()
-		
-
-
 
 func _on_btn_exit_pressed() -> void:
-	if FileAccess.file_exists("res://Assets/Scenes/Level/Level_{id}/Level_{id}.tscn".format({"id": str(Global.next_level)})):
-		get_tree().change_scene_to_file("res://Assets/Scenes/Level/Level_{id}/Level_{id}.tscn".format({"id": str(Global.next_level)}))
-	else:
-		get_tree().change_scene_to_file("res://Assets/Scenes/Level/Level_{id}/level_{id}.tscn".format({"id": str(Global.next_level)}))
-	
-
+	get_tree().change_scene_to_file("res://Assets/Scenes/Level/Level_{id}/level_{id}.tscn".format({"id": str(Global.next_level)}))
 
 func _on_button_pressed() -> void:
 	%Panel.hide()

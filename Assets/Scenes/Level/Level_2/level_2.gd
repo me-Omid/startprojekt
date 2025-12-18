@@ -8,7 +8,7 @@ var max_y: float = 600
 
 func _ready():
 	generate_platforms()
-	
+
 func generate_platforms():
 	for p in get_tree().get_nodes_in_group("platforms"):
 		p.free()
@@ -32,10 +32,10 @@ func generate_platforms():
 		current_position.x = current_position.x + horizontal_spacing
 		current_position.y = current_position.y + direction * vertical_spacing
 
-func _on_level_teleporter_body_entered(body: Node2D) -> void:
-		if body.name == "Player":
-			Global.next_level = 3
-			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Shop/Shop.tscn")
-
 func _on_player_died() -> void:
 	generate_platforms()
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+			Global.next_level = 3
+			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Shop/shop.tscn")

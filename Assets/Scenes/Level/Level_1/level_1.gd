@@ -10,8 +10,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	$Path2D
 
-
-func _on_level_teleporter_body_entered(body: Node2D) -> void:
-		if body.name == "Player":
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
 			Global.next_level = 2
-			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Shop/Shop.tscn")
+			get_tree().change_scene_to_file("res://Assets/Scenes/Menu/Shop/shop.tscn")

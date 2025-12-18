@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Startprojekt"
-run/main_scene="uid://cqnobvq45iqob"
+run/main_scene="uid://d2ss3yect7wsg"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 

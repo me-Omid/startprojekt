@@ -646,7 +646,7 @@ tile_set = SubResource("TileSet_rr8rw")
 use_kinematic_bodies = true
 
 [node name="Player" parent="." groups=["HUD"] instance=ExtResource("3_tokdd")]
-position = Vector2(3589, 270)
+position = Vector2(-342, 235)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, -3.8147e-06)

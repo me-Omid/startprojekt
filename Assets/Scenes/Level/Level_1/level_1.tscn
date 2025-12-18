@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://ngykditchb18"]
+[gd_scene load_steps=22 format=4 uid="uid://ngykditchb18"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_25xif"]
 [ext_resource type="Script" uid="uid://cwi07a1g7lllg" path="res://Assets/Scenes/Level/Level_1/level_1.gd" id="1_mcje3"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://suk4a1rufj38" path="res://Assets/Sprites/Background/Clouds 5/5.png" id="5_jesk4"]
 [ext_resource type="Texture2D" uid="uid://o6gtfr8ey8w4" path="res://Assets/Sprites/Pixel Adventure/Menu/Levels/01.png" id="6_3aw3h"]
 [ext_resource type="FontFile" uid="uid://d2sh67r47b6rq" path="res://Assets/Fonts/Tiny5-Regular.ttf" id="7_jywjs"]
-[ext_resource type="Script" uid="uid://veiumhthpbf" path="res://Assets/Scenes/Level/Level_1/path_2d.gd" id="9_gf8vi"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="10_ktw20"]
 [ext_resource type="TileSet" uid="uid://bxa5iwvtk2fm8" path="res://Assets/Entities/Coin/Coin_Tileset.tres" id="12_5eas5"]
 [ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Entities/Coin/Coin_Tileset.gd" id="13_i5hbp"]
@@ -469,21 +468,28 @@ _data = {
 }
 point_count = 3
 
+[sub_resource type="GDScript" id="GDScript_5eas5"]
+script/source = "extends Path2D
+
+@export var speed: float = 60.0
+
+@onready var follower: PathFollow2D = $PathFollow2D
+
+func _ready():
+	follower.progress = 0.0  # statt offset
+
+func _process(delta: float) -> void:
+	follower.progress += speed * delta
+	# Optional: wenn Ende erreicht
+	var length: float = curve.get_baked_length()
+	if follower.progress > length:
+		follower.progress = length
+"
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mcje3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mcje3"]
 size = Vector2(46.9572, 14.9889)
-
-[sub_resource type="GDScript" id="GDScript_i5hbp"]
-script/source = "extends Area2D
-# Auf der Hitbox (Area2D) Script
-func _ready():
-	connect(\"body_entered\", Callable(self, \"_on_body_entered\"))
-
-func _on_body_entered(body):
-	if body.name == \"Player\":  # oder body.is_in_group(\"Player\")
-		get_tree().change_scene_to_file(\"res://Assets/Scenes/Menu/Shop/Shop.tscn\")
-"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s2jww"]
 size = Vector2(227, 637.25)
@@ -569,7 +575,7 @@ text = "Dein Bro ist in Gefahr. Du musst ihn retten!"
 [node name="Path2D" type="Path2D" parent="."]
 position = Vector2(30, -5)
 curve = SubResource("Curve2D_mcje3")
-script = ExtResource("9_gf8vi")
+script = SubResource("GDScript_5eas5")
 speed = 100.0
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
@@ -598,7 +604,7 @@ remote_path = NodePath("../animiert")
 [node name="Path2D2" type="Path2D" parent="."]
 position = Vector2(928, 48)
 curve = SubResource("Curve2D_mcje3")
-script = ExtResource("9_gf8vi")
+script = SubResource("GDScript_5eas5")
 speed = 100.0
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D2"]
@@ -627,7 +633,7 @@ remote_path = NodePath("../animiert")
 [node name="Path2D3" type="Path2D" parent="."]
 position = Vector2(1208, 120)
 curve = SubResource("Curve2D_mcje3")
-script = ExtResource("9_gf8vi")
+script = SubResource("GDScript_5eas5")
 speed = 100.0
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D3"]
@@ -669,8 +675,9 @@ script = ExtResource("13_i5hbp")
 
 [node name="hitbox" type="Area2D" parent="."]
 position = Vector2(105, 112)
-script = SubResource("GDScript_i5hbp")
 
 [node name="hitbox" type="CollisionShape2D" parent="hitbox"]
 position = Vector2(2347.5, 47.625)
 shape = SubResource("RectangleShape2D_s2jww")
+
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
