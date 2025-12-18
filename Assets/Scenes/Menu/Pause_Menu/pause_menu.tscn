@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://078lf52pxopc"]
+[gd_scene load_steps=7 format=3 uid="uid://078lf52pxopc"]
 
 [ext_resource type="Script" uid="uid://dg87xsvyd7prs" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.gd" id="1_vkwdh"]
 [ext_resource type="FontFile" uid="uid://dhuxkcxdwftii" path="res://Assets/Fonts/PixelifySans-Regular.ttf" id="2_cl1ia"]
+[ext_resource type="Texture2D" uid="uid://cm4jtn75o3lyx" path="res://Assets/Sprites/Pixel Adventure/Menu/Buttons/Volume.png" id="3_4jkmm"]
+[ext_resource type="Texture2D" uid="uid://dxc0vlxa8c22e" path="res://Assets/Sprites/Pixel Adventure/Menu/Buttons/mute.png" id="4_xcawp"]
 
 [sub_resource type="Theme" id="Theme_0lbem"]
 
@@ -89,5 +91,24 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_0lbem")
 text = "Quit"
 
+[node name="MuteButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 503.99988
+offset_top = -60.0
+offset_right = 527.9999
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("3_4jkmm")
+texture_disabled = ExtResource("4_xcawp")
+
 [connection signal="pressed" from="ColorRect/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MuteButton" to="." method="_on_texture_button_pressed"]

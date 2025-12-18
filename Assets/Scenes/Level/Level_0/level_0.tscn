@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://bv3m3momqe25g"]
+[gd_scene load_steps=19 format=4 uid="uid://bv3m3momqe25g"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_e3nmm"]
 [ext_resource type="Script" uid="uid://bwnuva13jslwj" path="res://Assets/Scenes/Level/Level_0/level_0.gd" id="1_g7j26"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="4_cohsb"]
 [ext_resource type="PackedScene" uid="uid://de5rh3a23350f" path="res://Assets/Entities/Player/HUD.tscn" id="4_g7j26"]
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="6_e3nmm"]
+[ext_resource type="TileSet" uid="uid://bxa5iwvtk2fm8" path="res://Assets/Entities/Coin/Coin_Tileset.tres" id="8_rpnyv"]
+[ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Entities/Coin/Coin_Tileset.gd" id="9_lnies"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vtv6k"]
 texture = ExtResource("1_e3nmm")
@@ -748,7 +750,7 @@ cache/0/37/0/glyphs/45/uv_rect = Rect2(1, 29, 16, 26)
 cache/0/37/0/glyphs/45/texture_idx = 0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g7j26"]
-size = Vector2(354, 650)
+size = Vector2(298, 650)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_g7j26")
@@ -824,7 +826,12 @@ offset_bottom = -237.0
 position = Vector2(2464, 362)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTeleporter"]
-position = Vector2(-167, -315)
+position = Vector2(-139, -315)
 shape = SubResource("RectangleShape2D_g7j26")
+
+[node name="Coins" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAGABEAAAAAAAAAAAAfAA8AAAAAAAAAAAAQABAAAAAAAAAAAAAaAAwAAAAAAAAAAAAuAAwAAAAAAAAAAAA4AAoAAAAAAAAAAABMAA8AAAAAAAAAAABWABEAAAAAAAAAAABlABMAAAAAAAAAAABzABMAAAAAAAAAAAB/ABMAAAAAAAAAAAA=")
+tile_set = ExtResource("8_rpnyv")
+script = ExtResource("9_lnies")
 
 [connection signal="body_entered" from="LevelTeleporter" to="." method="_on_level_teleporter_body_entered"]

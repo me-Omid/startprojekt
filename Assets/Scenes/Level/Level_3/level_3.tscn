@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://chvhw6q7obnlp"]
+[gd_scene load_steps=19 format=4 uid="uid://chvhw6q7obnlp"]
 
 [ext_resource type="Texture2D" uid="uid://bn7c7rh2dxyon" path="res://Assets/Sprites/Pixel Adventure/Terrain/Terrain (16x16).png" id="1_6xmj4"]
 [ext_resource type="Script" uid="uid://bub0u6q4n6ffc" path="res://Assets/Scenes/Level/Level_3/level_3.gd" id="1_wv1we"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://078lf52pxopc" path="res://Assets/Scenes/Menu/Pause_Menu/pause_menu.tscn" id="6_4k0dy"]
 [ext_resource type="Texture2D" uid="uid://doyf1mrc645qc" path="res://Assets/Sprites/Pixel Adventure/Traps/Spikes/Idle.png" id="7_w5qmn"]
 [ext_resource type="Texture2D" uid="uid://cuca5ty6d1l8e" path="res://Assets/Sprites/Pixel Adventure/Menu/Levels/03.png" id="8_br8ry"]
+[ext_resource type="TileSet" uid="uid://bxa5iwvtk2fm8" path="res://Assets/Entities/Coin/Coin_Tileset.tres" id="10_ceyhf"]
+[ext_resource type="Script" uid="uid://daes8q8jkl70x" path="res://Assets/Entities/Coin/Coin_Tileset.gd" id="10_wjhkp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uls6n"]
 texture = ExtResource("1_6xmj4")
@@ -592,5 +594,10 @@ scale = Vector2(1.0388, 0.629971)
 position = Vector2(2302.9517, -228.58197)
 scale = Vector2(1.0000005, 1.0000001)
 shape = SubResource("RectangleShape2D_wv1we")
+
+[node name="Coins" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAcABUAAAAAAAAAAAAnABkAAAAAAAAAAABXABsAAAAAAAAAAABYABsAAAAAAAAAAABWABsAAAAAAAAAAAA5ABcAAAAAAAAAAAA+AAwAAAAAAAAAAABpAAkAAAAAAAAAAACKAAwAAAAAAAAAAACAABEAAAAAAAAAAADiABsAAAAAAAAAAACZABcAAAAAAAAAAACXABcAAAAAAAAAAACoABYAAAAAAAAAAADIABIAAAAAAAAAAAA=")
+tile_set = ExtResource("10_ceyhf")
+script = ExtResource("10_wjhkp")
 
 [connection signal="body_entered" from="hitbox2" to="." method="_on_hitbox_2_body_entered"]
