@@ -44,6 +44,9 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor() == false and double_jump > 0:
 			velocity.y = JUMP_VELOCITY
 			double_jump = 0
+		elif Input.is_action_just_pressed("ui_accept") and is_on_floor() == false and Global.double_jumps > 0:
+			velocity.y = JUMP_VELOCITY
+			Global.double_jumps -= 1
 
 		# Bewegung links/rechts
 		if direction:
